@@ -5,7 +5,7 @@
 4. Karl Erik Valdisoo
 
 ## Homework 1:
-<When you finish your homework, add a link pointing to the solution here (for example, a link to a page on the wiki)> 
+https://reks-inc.atlassian.net/jira/software/projects/KAN/list
 
 ## Homework 2:
 <Links to the solution>
