@@ -9,8 +9,11 @@ https://reks-inc.atlassian.net/jira/software/projects/KAN/list
 
 ## Homework 2:
 User cases:
-UC 1: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/66149/Cancel+the+purchase+UC-1
-UC 2: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/393261/Initiating+new+purchase+UC-2
+1. UC 1: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/66149/Cancel+the+purchase+UC-1
+2. UC 2: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/393261/Initiating+new+purchase+UC-2
+3. UC 3: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064390/Confirming+purchase+UC-3
+4. UC 4: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2260999/Updating+Warehouse+UC-4
+5. UC 5: https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064422/Seeing+warehouse+status+UC-5
 <Links to the solution>
 
 ## Homework 3:
