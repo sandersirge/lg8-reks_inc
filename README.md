@@ -15,7 +15,7 @@ UC 3: [UC#3](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064390/Confirm
 UC 4: [UC#4](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2260999/Updating+Warehouse+UC-4)    
 UC 5: [UC#5](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064422/Seeing+warehouse+status+UC-5)   
 Picutre of the domain model: [DomainModel](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/3899393/Domain+model)
-<Links to the solution>
+Link to tasks in Jira issues(tasks are inside user stories as child issuses): [Tasks](https://reks-inc.atlassian.net/jira/software/projects/KAN/boards/1)
 
 ## Homework 3:
 <Links to the solution>
