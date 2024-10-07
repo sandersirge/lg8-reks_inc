@@ -13,7 +13,8 @@ UC 1: [UC#1](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/66149/Cancel+th
 UC 2: [UC#2](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/393261/Initiating+new+purchase+UC-2)    
 UC 3: [UC#3](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064390/Confirming+purchase+UC-3)    
 UC 4: [UC#4](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2260999/Updating+Warehouse+UC-4)    
-UC 5: [UC#5](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064422/Seeing+warehouse+status+UC-5)    
+UC 5: [UC#5](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/2064422/Seeing+warehouse+status+UC-5)   
+Picutre of the domain model: [DomainModel](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/3899393/Domain+model)
 <Links to the solution>
 
 ## Homework 3:
