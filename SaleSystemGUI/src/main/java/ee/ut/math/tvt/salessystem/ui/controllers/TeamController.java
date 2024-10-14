@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 
+import java.awt.*;
 import java.net.URL;
 import java.util.ResourceBundle;
 public class TeamController implements Initializable {
@@ -18,6 +19,8 @@ public class TeamController implements Initializable {
     private Label leaderEmail;
     @FXML
     private Label members;
+
+    private Image image; // TODO: add image to application.properties
     private ResourceBundle bundle;
 
     public TeamController(SalesSystemDAO dao) {
@@ -33,6 +36,7 @@ public class TeamController implements Initializable {
         leader.setText(bundle.getString("team.leader"));
         leaderEmail.setText(bundle.getString("team.leader.email"));
         members.setText(bundle.getString("team.members"));
+
 
     }
 }

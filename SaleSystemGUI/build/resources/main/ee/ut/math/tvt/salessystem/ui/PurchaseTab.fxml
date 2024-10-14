@@ -18,7 +18,7 @@
 
   <SplitPane dividerPositions="0.4" orientation="VERTICAL" prefHeight="500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
     <items>
-      <AnchorPane prefHeight="200.0" styleClass="background_style" SplitPane.resizableWithParent="false">
+      <AnchorPane prefHeight="200.0" styleClass=".background" SplitPane.resizableWithParent="false">
         <HBox alignment="TOP_CENTER" prefHeight="26.0" prefWidth="308.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="5.0">
           <children>
             <Button fx:id="newPurchase" onAction="#newPurchaseButtonClicked" text="New Purchase" />
