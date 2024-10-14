@@ -4,9 +4,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 
+//import javax.swing.text.html.ImageView;
 import java.awt.*;
+import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 public class TeamController implements Initializable {
     private final SalesSystemDAO dao;
     @FXML
@@ -20,7 +25,8 @@ public class TeamController implements Initializable {
     @FXML
     private Label members;
 
-    private Image image; // TODO: add image to application.properties
+    @FXML
+    private ImageView image;
     private ResourceBundle bundle;
 
     public TeamController(SalesSystemDAO dao) {
@@ -37,6 +43,14 @@ public class TeamController implements Initializable {
         leaderEmail.setText(bundle.getString("team.leader.email"));
         members.setText(bundle.getString("team.members"));
 
+    String cakePath = bundle.getString("team.cake");
+    URL resourceUrl = getClass().getResource("/" + cakePath);
+    if(resourceUrl != null) {
+        Image cake = new Image(resourceUrl.toExternalForm());
+        image.setImage(cake);
+    }else{
+        System.out.println("Resource not found!");
+    }
 
     }
 }

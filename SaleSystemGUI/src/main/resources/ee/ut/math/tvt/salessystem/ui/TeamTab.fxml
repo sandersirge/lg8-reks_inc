@@ -30,11 +30,7 @@
                     <Label fx:id="members" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                  </children>
               </GridPane>
-               <ImageView layoutX="360.0" layoutY="14.0">
-                   <image>
-                       <Image url="@/images/cake.jpg" />
-                   </image>
-               </ImageView>
+               <ImageView fx:id="image" layoutX="360.0" layoutY="14.0"/>
            </children>
       </AnchorPane>
     </content>

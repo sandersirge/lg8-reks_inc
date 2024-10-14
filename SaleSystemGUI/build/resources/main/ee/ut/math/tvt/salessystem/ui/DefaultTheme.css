@@ -100,11 +100,12 @@
 	-fx-background-color: sb_color;
 }
 
+
 .table-row-cell:selected { 
 	-fx-background-color: control_color;
 }
 
-.table-view .column-header, .table-view .filler {
+.table-view .column-header, .table-view .filler  {
     -fx-size: 35;
     -fx-border-width: 2 2 2 2;
     -fx-background-color: transparent;
