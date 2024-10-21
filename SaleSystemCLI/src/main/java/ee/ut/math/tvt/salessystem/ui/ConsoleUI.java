@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.ResourceBundle;
 
 /**
  * A simple CLI (limited functionality).
@@ -23,6 +24,8 @@ public class ConsoleUI {
 
     private final SalesSystemDAO dao;
     private final ShoppingCart cart;
+
+    private ResourceBundle bundle;
 
 
     public ConsoleUI(SalesSystemDAO dao) {
@@ -110,7 +113,15 @@ public class ConsoleUI {
         System.out.println("p\t\tPurchase the shopping cart");
         System.out.println("r\t\tReset the shopping cart");
         System.out.println("add\t\tAdd items to warehouse");
+        System.out.println("t\t\tShow team info");
         System.out.println("-------------------------");
+    }
+    private void showTeam() {
+        bundle = ResourceBundle.getBundle("application");
+        System.out.println("Team name: " + bundle.getString("team.name"));
+        System.out.println("Team leader: " +bundle.getString("team.leader"));
+        System.out.println("Team leader email: " + bundle.getString("team.leader.email"));
+        System.out.println("Team members: " + bundle.getString("team.members"));
     }
 
     private void processCommand(String command) {
@@ -130,8 +141,9 @@ public class ConsoleUI {
             cart.cancelCurrentPurchase();
         else if (c[0].equals("add")) {
             addItem();
-        }
-        else if (c[0].equals("a") && c.length == 3) {
+        } else if (c[0].equals("t")) {
+            showTeam();
+        } else if (c[0].equals("a") && c.length == 3) {
             try {
                 long idx = Long.parseLong(c[1]);
                 int amount = Integer.parseInt(c[2]);
