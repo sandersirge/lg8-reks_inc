@@ -24,6 +24,7 @@ public class ConsoleUI {
     private final SalesSystemDAO dao;
     private final ShoppingCart cart;
 
+
     public ConsoleUI(SalesSystemDAO dao) {
         this.dao = dao;
         cart = new ShoppingCart(dao);
@@ -36,7 +37,7 @@ public class ConsoleUI {
     }
 
     /**
-     * Run the sales system CLI.
+     * Run the sales system CLI with adding products :).
      */
     public void run() throws IOException {
         System.out.println("===========================");
@@ -50,6 +51,31 @@ public class ConsoleUI {
             System.out.println("Done. ");
         }
     }
+    private void addItem(){
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        try {
+            // No need to ask for product ID, it's automatically generated
+            System.out.print("Enter product name: ");
+            String name = reader.readLine();
+
+            System.out.print("Enter product description: ");
+            String description = reader.readLine();
+
+            System.out.print("Enter product price: ");
+            double price = Double.parseDouble(reader.readLine());
+
+            System.out.print("Enter product quantity: ");
+            int quantity = Integer.parseInt(reader.readLine());
+
+            StockItem newItem = new StockItem(null, name, description, price, quantity); // ID is auto-generated
+            dao.saveNewItem(newItem); // Automatically assigns an ID
+            System.out.println("Product added successfully with ID " + newItem.getId());
+        } catch (IOException | NumberFormatException e) {
+            log.error("Error while adding product: " + e.getMessage(), e);
+            System.out.println("Failed to add product. Please check the input and try again.");
+        }
+    }
+
 
     private void showStock() {
         List<StockItem> stockItems = dao.findStockItems();
@@ -83,6 +109,7 @@ public class ConsoleUI {
         System.out.println("a IDX NR \tAdd NR of stock item with index IDX to the cart");
         System.out.println("p\t\tPurchase the shopping cart");
         System.out.println("r\t\tReset the shopping cart");
+        System.out.println("add\t\tAdd items to warehouse");
         System.out.println("-------------------------");
     }
 
@@ -101,6 +128,9 @@ public class ConsoleUI {
             cart.submitCurrentPurchase();
         else if (c[0].equals("r"))
             cart.cancelCurrentPurchase();
+        else if (c[0].equals("add")) {
+            addItem();
+        }
         else if (c[0].equals("a") && c.length == 3) {
             try {
                 long idx = Long.parseLong(c[1]);

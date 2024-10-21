@@ -1,7 +1,9 @@
 package ee.ut.math.tvt.salessystem.logic;
 
+import ee.ut.math.tvt.salessystem.SalesSystemException;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
+import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,14 +37,22 @@ public class ShoppingCart {
     }
 
     public void submitCurrentPurchase() {
-        // TODO decrease quantities of the warehouse stock
-
-        // note the use of transactions. InMemorySalesSystemDAO ignores transactions
-        // but when you start using hibernate in lab5, then it will become relevant.
-        // what is a transaction? https://stackoverflow.com/q/974596
         dao.beginTransaction();
         try {
             for (SoldItem item : items) {
+                // Find the corresponding stock item
+                StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
+                if (stockItem != null) {
+                    // Reduce the stock quantity
+                    int newQuantity = stockItem.getQuantity() - item.getQuantity();
+                    if (newQuantity < 0) {
+                        throw new SalesSystemException("Not enough stock for item: " + stockItem.getName());
+                    }
+                    stockItem.setQuantity(newQuantity);
+                    // Save the updated stock item
+                    dao.saveStockItem(stockItem);
+                }
+                // Save the sold item
                 dao.saveSoldItem(item);
             }
             dao.commitTransaction();

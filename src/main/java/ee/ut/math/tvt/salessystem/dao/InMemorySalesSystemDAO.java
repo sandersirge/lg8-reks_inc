@@ -10,6 +10,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     private final List<StockItem> stockItemList;
     private final List<SoldItem> soldItemList;
+    private long lastId;
 
     public InMemorySalesSystemDAO() {
         List<StockItem> items = new ArrayList<StockItem>();
@@ -19,6 +20,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
         items.add(new StockItem(4L, "Free Beer", "Student's delight", 0.0, 100));
         this.stockItemList = items;
         this.soldItemList = new ArrayList<>();
+        this.lastId = 4L;
     }
 
     @Override
@@ -41,8 +43,27 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
     }
 
     @Override
+    public void saveNewItem(StockItem newItem) {
+        // Generate a new ID automatically
+        lastId++;
+        newItem.setId(lastId); // Set the new ID
+        stockItemList.add(newItem);
+    }
     public void saveStockItem(StockItem stockItem) {
-        stockItemList.add(stockItem);
+        // Check if the stock item already exists
+        StockItem existingItem = findStockItem(stockItem.getId());
+        if (existingItem != null) {
+            // Update the existing item
+            existingItem.setName(stockItem.getName());
+            existingItem.setDescription(stockItem.getDescription());
+            existingItem.setPrice(stockItem.getPrice());
+            existingItem.setQuantity(stockItem.getQuantity());
+        } else {
+            // Generate a new ID automatically
+            lastId++;
+            stockItem.setId(lastId); // Set the new ID
+            stockItemList.add(stockItem);
+        }
     }
 
     @Override
