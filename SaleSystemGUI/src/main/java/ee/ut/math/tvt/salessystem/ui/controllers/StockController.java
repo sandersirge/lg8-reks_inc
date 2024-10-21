@@ -11,6 +11,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class StockController implements Initializable {
@@ -43,12 +44,17 @@ public class StockController implements Initializable {
     @FXML
     public void addItemClicked() {
         try {
+            Long id = Long.parseLong(productCode.getText());
             String name = productName.getText();
             double price = Double.parseDouble(productPrice.getText());
             int quantity = Integer.parseInt(productQuantity.getText());
 
-            StockItem newItem = new StockItem(0L, name, "description", price, quantity);
-            dao.saveNewItem(newItem);
+            if (quantity < 1) throw new NumberFormatException();
+
+            if (id == null) id = 0L;
+
+            StockItem stockItem = new StockItem(id, name, "description", price, quantity);
+            dao.saveStockItem(stockItem);
 
             clearInputFields();
             refreshStockItems();

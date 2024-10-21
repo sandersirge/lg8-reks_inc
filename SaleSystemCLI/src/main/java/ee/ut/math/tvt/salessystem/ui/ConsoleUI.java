@@ -25,6 +25,7 @@ public class ConsoleUI {
     private final SalesSystemDAO dao;
     private final ShoppingCart cart;
 
+    private StockItem stockItem;
     private ResourceBundle bundle;
 
 
@@ -57,7 +58,14 @@ public class ConsoleUI {
     private void addItem(){
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         try {
-            // No need to ask for product ID, it's automatically generated
+            Long id = 0L;
+            System.out.println("Do you want to add a already existing product? Type 'yes' if so.");
+            String existing = reader.readLine();
+            if (existing.equals("yes")) {
+                System.out.println("Enter product id:"); // Asks for a id for an existing product
+                id = Long.parseLong(reader.readLine());
+            }
+            // If user didn't enter yes, there wont be any need to ask for product ID, it's automatically generated
             System.out.print("Enter product name: ");
             String name = reader.readLine();
 
@@ -70,9 +78,16 @@ public class ConsoleUI {
             System.out.print("Enter product quantity: ");
             int quantity = Integer.parseInt(reader.readLine());
 
-            StockItem newItem = new StockItem(null, name, description, price, quantity); // ID is auto-generated
-            dao.saveNewItem(newItem); // Automatically assigns an ID
-            System.out.println("Product added successfully with ID " + newItem.getId());
+            if (existing.equals("yes")) {
+                stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
+            }
+
+            else {
+                stockItem = new StockItem(0L, name, description, price, quantity); // ID is auto-generated
+            }
+            dao.saveStockItem(stockItem);
+            System.out.println("Product added successfully with ID " + stockItem.getId());
+
         } catch (IOException | NumberFormatException e) {
             log.error("Error while adding product: " + e.getMessage(), e);
             System.out.println("Failed to add product. Please check the input and try again.");
