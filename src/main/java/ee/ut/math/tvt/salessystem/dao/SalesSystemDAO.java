@@ -35,6 +35,7 @@ public interface SalesSystemDAO {
     void saveStockItem(StockItem stockItem);
 
     void saveNewItem(StockItem newItem);
+    void removeStockItem(StockItem stockItem);
 
     void saveSoldItem(SoldItem item);
 
