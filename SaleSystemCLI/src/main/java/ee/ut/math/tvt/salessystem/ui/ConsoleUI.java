@@ -149,7 +149,7 @@ public class ConsoleUI {
                 int amount = Integer.parseInt(c[2]);
                 StockItem item = dao.findStockItem(idx);
                 if (item != null) {
-                    cart.addItem(new SoldItem(item, Math.min(amount, item.getQuantity())));
+                    cart.addItem(new SoldItem(item, amount));
                 } else {
                     System.out.println("no stock item with id " + idx);
                 }

@@ -38,8 +38,9 @@ jar {
                    'Implementation-Version': version,
                    'Main-Class': mainClassName
     }
-}
 
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
 run{
     standardInput = System.in
  }

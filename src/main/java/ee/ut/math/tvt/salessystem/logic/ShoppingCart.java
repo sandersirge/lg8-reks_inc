@@ -21,10 +21,14 @@ public class ShoppingCart {
      * Add new SoldItem to table.
      */
     public void addItem(SoldItem item) {
+        StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
         // TODO In case such stockItem already exists increase the quantity of the existing stock
         // TODO verify that warehouse items' quantity remains at least zero or throw an exception
-
+        if (item.getQuantity()<=stockItem.getQuantity())
         items.add(item);
+        else {
+            System.out.println("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+        }
         //log.debug("Added " + item.getName() + " quantity of " + item.getQuantity());
     }
 
