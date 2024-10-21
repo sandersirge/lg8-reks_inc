@@ -38,6 +38,11 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
     }
 
     @Override
+    public void removeStockItem(StockItem stockItem) {
+        stockItemList.remove(stockItem);
+    }
+
+    @Override
     public void saveSoldItem(SoldItem item) {
         soldItemList.add(item);
     }

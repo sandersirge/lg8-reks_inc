@@ -24,8 +24,17 @@ public class ShoppingCart {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
         // TODO In case such stockItem already exists increase the quantity of the existing stock
         // TODO verify that warehouse items' quantity remains at least zero or throw an exception
-        if (item.getQuantity()<=stockItem.getQuantity())
-        items.add(item);
+        if (item.getQuantity()<=stockItem.getQuantity()) {
+            for (SoldItem item1 : items) {
+                if (item1.getStockItem().getId().equals(item.getStockItem().getId())) {
+                    // Increase the quantity of the existing item in the cart
+                    item1.setQuantity(item1.getQuantity() + item.getQuantity());
+                    return; // Exit after updating
+                }
+            }
+
+            items.add(item);
+        }
         else {
             System.out.println("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
         }
@@ -55,9 +64,14 @@ public class ShoppingCart {
                     stockItem.setQuantity(newQuantity);
                     // Save the updated stock item
                     dao.saveStockItem(stockItem);
+                    if (newQuantity == 0) {
+                        System.out.println("Item " + stockItem.getName() + " is out of stock and will be removed from warehouse.");
+                        dao.removeStockItem(stockItem); // Implement this method in your DAO
+                    }
                 }
                 // Save the sold item
                 dao.saveSoldItem(item);
+
             }
             dao.commitTransaction();
             items.clear();
