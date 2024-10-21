@@ -78,13 +78,8 @@ public class ConsoleUI {
             System.out.print("Enter product quantity: ");
             int quantity = Integer.parseInt(reader.readLine());
 
-            if (existing.equals("yes")) {
-                stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
-            }
 
-            else {
-                stockItem = new StockItem(0L, name, description, price, quantity); // ID is auto-generated
-            }
+            stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
             dao.saveStockItem(stockItem);
             System.out.println("Product added successfully with ID " + stockItem.getId());
 

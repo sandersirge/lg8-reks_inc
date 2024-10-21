@@ -44,14 +44,20 @@ public class StockController implements Initializable {
     @FXML
     public void addItemClicked() {
         try {
-            Long id = Long.parseLong(productCode.getText());
+            Long id = null;
+            try {
+                id = Long.parseLong(productCode.getText()); // Parse the text to a long object
+            } catch (NumberFormatException e) {
+                // Handle the case where the productCode cannot be parsed to a Long
+                System.out.println("You didn't add an ID. Setting ID to 0.");
+                id = 0L;
+            }
+
             String name = productName.getText();
             double price = Double.parseDouble(productPrice.getText());
             int quantity = Integer.parseInt(productQuantity.getText());
 
             if (quantity < 1) throw new NumberFormatException();
-
-            if (id == null) id = 0L;
 
             StockItem stockItem = new StockItem(id, name, "description", price, quantity);
             dao.saveStockItem(stockItem);
