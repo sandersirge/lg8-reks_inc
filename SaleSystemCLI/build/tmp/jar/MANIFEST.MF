@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Implementation-Title: Gradle Quickstart
+Implementation-Version: 1.0
+Main-Class: ee.ut.math.tvt.salessystem.ui.ConsoleUI
+Class-Path: file:/C:/Users/ssander/IdeaProjects/lg8-reks_inc/build/libs/
+ lg8-reks_inc-1.0.jar file:/C:/Users/ssander/.gradle/caches/modules-2/fi
+ les-2.1/org.apache.logging.log4j/log4j-core/2.23.1/905802940e2c78042d75
+ b837c136ac477d2b4e4d/log4j-core-2.23.1.jar file:/C:/Users/ssander/.grad
+ le/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.23.1
+ /9c15c29c526d9c6783049c0a77722693c66706e1/log4j-api-2.23.1.jar
+
