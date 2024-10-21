@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -19,6 +20,15 @@ public class StockController implements Initializable {
     @FXML
     private Button addItem;
     @FXML
+    private TextField productName;
+    @FXML
+    private TextField productCode;
+    @FXML
+    private TextField productPrice;
+    @FXML
+    private TextField productQuantity;
+
+    @FXML
     private TableView<StockItem> warehouseTableView;
 
     public StockController(SalesSystemDAO dao) {
@@ -28,7 +38,29 @@ public class StockController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         refreshStockItems();
-        // TODO refresh view after adding new items
+    }
+
+    @FXML
+    public void addItemClicked() {
+        try {
+            String name = productName.getText();
+            double price = Double.parseDouble(productPrice.getText());
+            int quantity = Integer.parseInt(productQuantity.getText());
+
+            StockItem newItem = new StockItem(0L, name, "description", price, quantity);
+            dao.saveNewItem(newItem);
+
+            clearInputFields();
+            refreshStockItems();
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input for price or quantity. Please enter valid numbers.");
+        }
+    }
+    private void clearInputFields() {
+        productName.clear();
+        productCode.clear();
+        productPrice.clear();
+        productQuantity.clear();
     }
 
     @FXML
