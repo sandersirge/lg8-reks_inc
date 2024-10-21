@@ -18,7 +18,7 @@ Picutre of the domain model: [DomainModel](https://reks-inc.atlassian.net/wiki/s
 Link to tasks in Jira issues(tasks are inside user stories as child issuses): [Tasks](https://reks-inc.atlassian.net/jira/software/projects/KAN/boards/1)
 
 ## Homework 3:
-<Links to the solution>
+https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/homework-3
 
 ## Homework 4:
 <Links to the solution>
