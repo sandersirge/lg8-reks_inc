@@ -12,6 +12,7 @@ public class ShoppingCart {
 
     private final SalesSystemDAO dao;
     private final List<SoldItem> items = new ArrayList<>();
+    private final List<Transaction> transactions = new ArrayList<>();
 
     public ShoppingCart(SalesSystemDAO dao) {
         this.dao = dao;
@@ -22,14 +23,12 @@ public class ShoppingCart {
      */
     public void addItem(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
-        // TODO In case such stockItem already exists increase the quantity of the existing stock
-        // TODO verify that warehouse items' quantity remains at least zero or throw an exception
         if (item.getQuantity()<=stockItem.getQuantity()) {
             for (SoldItem item1 : items) {
                 if (item1.getStockItem().getId().equals(item.getStockItem().getId())) {
                     // Increase the quantity of the existing item in the cart
                     item1.setQuantity(item1.getQuantity() + item.getQuantity());
-                    return; // Exit after updating
+                    return;
                 }
             }
 
@@ -73,11 +72,18 @@ public class ShoppingCart {
                 dao.saveSoldItem(item);
 
             }
+
+            Transaction transaction = new Transaction(new ArrayList<>(items));
+            transactions.add(transaction);
+
             dao.commitTransaction();
             items.clear();
         } catch (Exception e) {
             dao.rollbackTransaction();
             throw e;
         }
+    }
+    public List<Transaction> getTransactions(){
+        return transactions;
     }
 }

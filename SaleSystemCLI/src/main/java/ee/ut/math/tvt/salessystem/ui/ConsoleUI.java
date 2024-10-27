@@ -6,6 +6,7 @@ import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
+import ee.ut.math.tvt.salessystem.logic.Transaction;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -62,10 +63,10 @@ public class ConsoleUI {
             System.out.println("Do you want to add a already existing product? Type 'yes' if so.");
             String existing = reader.readLine();
             if (existing.equals("yes")) {
-                System.out.println("Enter product id:"); // Asks for a id for an existing product
+                System.out.println("Enter product id:"); // Asks for id for an existing product
                 id = Long.parseLong(reader.readLine());
             }
-            // If user didn't enter yes, there wont be any need to ask for product ID, it's automatically generated
+            // If user didn't enter yes, there won't be any need to ask for product ID, it's automatically generated
             System.out.print("Enter product name: ");
             String name = reader.readLine();
 
@@ -103,13 +104,16 @@ public class ConsoleUI {
     }
 
     private void showCart() {
+        double sum = 0;
         System.out.println("-------------------------");
         for (SoldItem si : cart.getAll()) {
-            System.out.println(si.getName() + " " + si.getPrice() + "Euro (" + si.getQuantity() + " items)");
+            sum += si.getSum();
+            System.out.println(si.getName() + " " + si.getPrice() + "Euro (" + si.getQuantity() + " items) Sum: " + si.getSum() + "Euro");
         }
         if (cart.getAll().size() == 0) {
             System.out.println("\tNothing");
         }
+        System.out.println("Total price: " + sum + "€");
         System.out.println("-------------------------");
     }
 
@@ -124,6 +128,7 @@ public class ConsoleUI {
         System.out.println("r\t\tReset the shopping cart");
         System.out.println("add\t\tAdd items to warehouse");
         System.out.println("t\t\tShow team info");
+        System.out.println("his\t\tShow history");
         System.out.println("-------------------------");
     }
     private void showTeam() {
@@ -132,6 +137,42 @@ public class ConsoleUI {
         System.out.println("Team leader: " +bundle.getString("team.leader"));
         System.out.println("Team leader email: " + bundle.getString("team.leader.email"));
         System.out.println("Team members: " + bundle.getString("team.members"));
+    }
+    private void showHistory(){
+        //TODO add what history you want to see (dates, last 10, all)
+
+        System.out.println("=== Transaction History ===");
+        List<Transaction> history = cart.getTransactions();
+        if (history.isEmpty()) {
+            System.out.println("No transactions found.");
+        } else {
+            for (Transaction trans : history){
+                trans.showTransaction();
+                trans.showTransactionInfo();
+            }
+        }
+        System.out.println("===========================");
+
+    }private void showHistoryLast10(){
+        //TODO add what history you want to see (dates, last 10, all)
+        //TODO need to add date
+        List<Transaction> history = cart.getTransactions();
+
+        if (history.isEmpty()) {
+            System.out.println("No transactions found.");
+        } else if (history.size() > 9) {
+            System.out.println("=== Transaction History ===");
+            for (int i = 0; i < 10; i++) {
+                Transaction trans = history.get(i);
+                trans.showTransaction();
+                trans.showTransactionInfo();
+            }
+            System.out.println("===========================");
+        } else {
+            showHistory();
+        }
+
+
     }
 
     private void processCommand(String command) {
@@ -153,6 +194,17 @@ public class ConsoleUI {
             addItem();
         } else if (c[0].equals("t")) {
             showTeam();
+        } else if (c[0].equals("his") && c.length == 2) {
+            try {
+                if (c[1].equals("all")) {
+                    showHistory();
+                } else if (c[1].equals("10")) {
+                    showHistoryLast10();
+                }
+
+            }catch (SalesSystemException | NoSuchElementException e) {
+                log.error(e.getMessage(), e);
+            }
         } else if (c[0].equals("a") && c.length == 3) {
             try {
                 long idx = Long.parseLong(c[1]);
