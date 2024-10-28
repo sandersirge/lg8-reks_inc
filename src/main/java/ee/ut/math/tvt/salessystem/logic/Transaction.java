@@ -2,24 +2,22 @@ package ee.ut.math.tvt.salessystem.logic;
 
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class Transaction {
     private final List<SoldItem> items;
-    private final LocalDateTime date;
-    //private final LocalDateTime time;
+    private final String date;
+    private final String time;
     private final double totalCost;
 
     public Transaction(List<SoldItem> items) {
-//        DateTimeFormatter date = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-//        DateTimeFormatter time = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
+        String str = String.valueOf(now);
+        String[] ts = str.split("T");
         this.items = items;
-        this.date = now;
-        //this.time = LocalDateTime.parse(time.format(now));
+        this.date = ts[0];
+        this.time = ts[1];
         this.totalCost = getTotal();
     }
 
@@ -31,7 +29,7 @@ public class Transaction {
         return total;
     }
     public void showTransaction(){
-        System.out.println("Date: " + date + " Total: " + totalCost);
+        System.out.println("Date: " + date + " Time: " + time + " Total: " + totalCost);
     }
     public void showTransactionInfo(){
         double sum = 0;

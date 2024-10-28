@@ -9,6 +9,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.net.URL;
 import java.util.Objects;
@@ -35,7 +37,7 @@ public class StockController implements Initializable {
     public StockController(SalesSystemDAO dao) {
         this.dao = dao;
     }
-
+    private static final Logger log = LogManager.getLogger(StockController.class);
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         refreshStockItems();
@@ -49,7 +51,9 @@ public class StockController implements Initializable {
                 id = Long.parseLong(productCode.getText()); // Parse the text to a long object
             } catch (NumberFormatException e) {
                 // Handle the case where the productCode cannot be parsed to a Long
-                System.out.println("You didn't add an ID. Setting ID to 0.");
+                //System.out.println("You didn't add an ID. Setting ID to 0.");
+
+                log.debug("You didn't add an ID. Setting ID to 0.");
                 id = 0L;
             }
 
@@ -60,12 +64,14 @@ public class StockController implements Initializable {
             if (quantity < 1) throw new NumberFormatException();
 
             StockItem stockItem = new StockItem(id, name, "description", price, quantity);
+            log.info("Added new item" + stockItem);
             dao.saveStockItem(stockItem);
 
             clearInputFields();
             refreshStockItems();
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input for price or quantity. Please enter valid numbers.");
+            log.debug("Invalid input for price or quantity. Please enter valid numbers.");
+            //System.out.println("Invalid input for price or quantity. Please enter valid numbers.");
         }
     }
     private void clearInputFields() {

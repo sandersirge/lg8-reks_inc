@@ -21,7 +21,7 @@ Link to tasks in Jira issues(tasks are inside user stories as child issuses): [T
 https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/homework-3
 
 ## Homework 4:
-<Links to the solution>
+Link to the debugger task: [Debugger](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/10584066/Task+1.+The+debugger)
 
 ## Homework 5:
 <Links to the solution>
