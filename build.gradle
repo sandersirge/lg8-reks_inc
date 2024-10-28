@@ -4,6 +4,21 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
 }
+repositories {
+    mavenCentral()
+    google()
+}
+dependencies {
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-api', version: '2.23.1'
+    implementation group: 'org.apache.logging.log4j', name: 'log4j-core', version: '2.23.1'
+
+    //testImplementation group: 'junit', name: 'junit', version:'5.10.0'
+    // for adding specific dependencise as per need in Junit 5
+    //testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    //testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    // If you need to run JUnit 4 tests
+    // testImplementation 'org.junit.vintage:junit-vintage-engine:5.10.0'
+}
 sourceSets {
     main {
         resources {
@@ -11,6 +26,7 @@ sourceSets {
         }
     }
 }
+
 version = '1.0'
 tasks.processResources {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
