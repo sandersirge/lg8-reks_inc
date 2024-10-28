@@ -12,8 +12,13 @@ import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class TeamController implements Initializable {
     private final SalesSystemDAO dao;
+
+    private static final Logger log = LogManager.getLogger(TeamController.class);
     @FXML
     private Label name;
 
@@ -49,7 +54,8 @@ public class TeamController implements Initializable {
         Image cake = new Image(resourceUrl.toExternalForm());
         image.setImage(cake);
     }else{
-        System.out.println("Resource not found!");
+        //System.out.println("Resource not found!");
+        log.error("Resource not found");
     }
 
     }

@@ -7,12 +7,16 @@ import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ShoppingCart {
 
     private final SalesSystemDAO dao;
     private final List<SoldItem> items = new ArrayList<>();
     private final List<Transaction> transactions = new ArrayList<>();
+
+    private static final Logger log = LogManager.getLogger(ShoppingCart.class);
 
     public ShoppingCart(SalesSystemDAO dao) {
         this.dao = dao;
@@ -35,9 +39,9 @@ public class ShoppingCart {
             items.add(item);
         }
         else {
-            System.out.println("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+            log.debug("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
         }
-        //log.debug("Added " + item.getName() + " quantity of " + item.getQuantity());
+        log.debug("Added " + item.getName() + " quantity of " + item.getQuantity());
     }
 
     public List<SoldItem> getAll() {
@@ -64,7 +68,7 @@ public class ShoppingCart {
                     // Save the updated stock item
                     dao.saveStockItem(stockItem);
                     if (newQuantity == 0) {
-                        System.out.println("Item " + stockItem.getName() + " is out of stock and will be removed from warehouse.");
+                        log.debug("Item " + stockItem.getName() + " is out of stock and will be removed from warehouse.");
                         dao.removeStockItem(stockItem); // Implement this method in your DAO
                     }
                 }
