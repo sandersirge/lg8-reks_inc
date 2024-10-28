@@ -128,7 +128,7 @@ public class ConsoleUI {
         System.out.println("r\t\tReset the shopping cart");
         System.out.println("add\t\tAdd items to warehouse");
         System.out.println("t\t\tShow team info");
-        System.out.println("his\t\tShow history");
+        System.out.println("his all/10\t\tShow history");
         System.out.println("-------------------------");
     }
     private void showTeam() {
@@ -162,7 +162,7 @@ public class ConsoleUI {
             System.out.println("No transactions found.");
         } else if (history.size() > 9) {
             System.out.println("=== Transaction History ===");
-            for (int i = 0; i < 10; i++) {
+            for (int i = history.size()-1; history.size()-11<i; i--) {
                 Transaction trans = history.get(i);
                 trans.showTransaction();
                 trans.showTransactionInfo();
@@ -200,6 +200,8 @@ public class ConsoleUI {
                     showHistory();
                 } else if (c[1].equals("10")) {
                     showHistoryLast10();
+                } else if (c[1].equals("dates")) {
+                    
                 }
 
             }catch (SalesSystemException | NoSuchElementException e) {
