@@ -28,6 +28,9 @@ public class Transaction {
         }
         return total;
     }
+    public String getDate(){
+        return date;
+    }
     public void showTransaction(){
         System.out.println("Date: " + date + " Time: " + time + " Total: " + totalCost);
     }
