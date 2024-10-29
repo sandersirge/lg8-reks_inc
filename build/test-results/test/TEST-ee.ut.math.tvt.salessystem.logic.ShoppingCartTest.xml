@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-10-29T13:53:43" hostname="DESKTOP-RH6IF90" time="0.405">
+  <properties/>
+  <testcase name="testAddingItemWithNegativeQuantity()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.405"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

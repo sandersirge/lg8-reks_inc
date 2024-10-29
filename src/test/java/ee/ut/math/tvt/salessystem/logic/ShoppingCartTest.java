@@ -1,15 +1,26 @@
-package ee.ut.math.tvt.salessystem.dao;
+package ee.ut.math.tvt.salessystem.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
-import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
-import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
+import ee.ut.math.tvt.salessystem.SalesSystemException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
+import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
+import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
+import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 
-public class InMemorySalesSystemDAOTest {
+public class ShoppingCartTest {
+    private ShoppingCart testCart;
+    private SoldItem testSoldItem;
+    private StockItem testStockItem;
+    @BeforeEach
+    public void setUp() {
+        SalesSystemDAO testDAO = new InMemorySalesSystemDAO();
+        testCart = new ShoppingCart(testDAO);
+        testStockItem = new StockItem(1L, "Lays chips", "Potato chips", 11.0, 5);
+    }
     @Test
     public void testAddingItemBeginsAndCommitsTransaction () {
         // TODO: check that methods beginTransaction and commitTransaction are both called exactly once and in that order
@@ -25,16 +36,9 @@ public class InMemorySalesSystemDAOTest {
     @Test
     public void testAddingItemWithNegativeQuantity () {
         // TODO: check that adding an item with a negative quantity results in an exception
-        SalesSystemDAO testDAO = new InMemorySalesSystemDAO();
-        StockItem test = new StockItem(1L, "Lays chips", "Potato chips", 11.0, -5);
-        assertThrows(IllegalArgumentException.class, () -> {
-            testDAO.saveStockItem(test);
-        });
-        StockItem test2 = new StockItem(1L, "Lays chips", "Potato chips", 11.0, 5);
-        SoldItem test3 = new SoldItem(test2,-5);
-        ShoppingCart testShoppingCart = new ShoppingCart(testDAO);
-        assertThrows(IllegalArgumentException.class, () -> {
-            testShoppingCart.addItem(test3);
+        testSoldItem = new SoldItem(testStockItem, -5);
+        assertThrows(SalesSystemException.class, () -> {
+            testCart.addItem(testSoldItem);
         });
     }
 }

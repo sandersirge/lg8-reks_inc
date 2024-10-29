@@ -64,7 +64,6 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
             existingItem.setName(stockItem.getName());
             existingItem.setDescription(stockItem.getDescription());
             existingItem.setPrice(stockItem.getPrice());
-            if (stockItem.getQuantity() < 0) throw new IllegalArgumentException("Quantity cannot be negative!");
             existingItem.setQuantity(stockItem.getQuantity());
         } else {
             saveNewItem(stockItem);
