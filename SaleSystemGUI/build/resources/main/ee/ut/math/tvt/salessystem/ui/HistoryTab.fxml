@@ -2,35 +2,36 @@
 
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefWidth="300.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ee.ut.math.tvt.salessystem.ui.HistoryTab">
+<AnchorPane  xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
    <children>
-      <SplitPane dividerPositions="0.3" orientation="VERTICAL" prefHeight="500.0">
+      <SplitPane dividerPositions="0.3" orientation="VERTICAL" prefHeight="300.0">
         <items>
-          <AnchorPane prefHeight="150.0" prefWidth="300.0">
+          <AnchorPane prefHeight="150.0"  styleClass=".background" SplitPane.resizableWithParent="false">
                <children>
-                  <GridPane AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.6666666666666856" AnchorPane.topAnchor="0.0">
+                  <GridPane styleClass="sub_background" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="143.00001525878906" minWidth="10.0" prefWidth="48.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="195.0" minWidth="10.0" prefWidth="148.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="96.0" minWidth="10.0" prefWidth="59.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="132.33333333333331" minWidth="10.0" prefWidth="132.33333333333331" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="10000.0" minWidth="10.0"  />
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="10000.0" minWidth="10.0"  />
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="10000.0" minWidth="10.0"  />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="10000.0" minWidth="8.0" />
                     </columnConstraints>
                     <rowConstraints>
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="30.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Show between dates" textAlignment="CENTER" GridPane.columnIndex="1" />
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Show last 10" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Button contentDisplay="CENTER" mnemonicParsing="false" text="Show all" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Button fx:id="showBetweenDates" onAction="#showBetweenDatesButtonClicked" text="Show between dates" GridPane.columnIndex="1" />
+                        <Button fx:id="showLast10" onAction="#showLast10ButtonClicked" text="Show last 10" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Button fx:id="showAll" onAction="#AllButtonClicked" text="Show all" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                         <Label text="Start date" textAlignment="CENTER" GridPane.columnIndex="2" />
-                        <Label prefHeight="17.0" prefWidth="93.0" text="End date" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                        <DatePicker GridPane.columnIndex="3" />
-                        <DatePicker GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        <Label prefHeight="17.0" text="End date" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <DatePicker fx:id="startDate" GridPane.columnIndex="3" />
+                        <DatePicker fx:id="endDate" GridPane.columnIndex="3" GridPane.rowIndex="1" />
                      </children>
                      <padding>
                         <Insets top="5.0" />
@@ -39,37 +40,78 @@
                </children></AnchorPane>
           <AnchorPane>
                <children>
-                  <SplitPane dividerPositions="0.6" orientation="VERTICAL">
+                  <SplitPane dividerPositions="0.2" orientation="VERTICAL">
                     <items>
-                      <AnchorPane prefHeight="200.0" prefWidth="300.0">
+                      <AnchorPane>
                            <children>
-                              <TitledPane animated="false" prefHeight="207.0" text="Purchase history">
+                              <TitledPane alignment="CENTER" animated="false" collapsible="false"  text="Purchase history" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="20.0">
                                  <content>
-                                    <TableView prefHeight="181.0" prefWidth="376.0">
+                                    <TableView fx:id="purchaseHistory" styleClass="blue_style" prefHeight="150">
                                       <columns>
-                                        <TableColumn editable="false" prefWidth="115.99999471505498" sortable="false" text="Date" />
-                                        <TableColumn prefWidth="128.66668701171875" text="Time" />
-                                          <TableColumn prefWidth="131.6666259765625" text="Total" />
+                                          <TableColumn text="Date">
+                                              <cellValueFactory>
+                                                  <PropertyValueFactory property="date" />
+                                              </cellValueFactory>
+                                          </TableColumn>
+                                          <TableColumn text="Time">
+                                              <cellValueFactory>
+                                                  <PropertyValueFactory property="time" />
+                                              </cellValueFactory>
+                                          </TableColumn>
+                                          <TableColumn text="Total">
+                                              <cellValueFactory>
+                                                  <PropertyValueFactory property="cost" />
+                                              </cellValueFactory>
+                                          </TableColumn>
                                       </columns>
+                                        <columnResizePolicy>
+                                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                        </columnResizePolicy>
                                     </TableView>
                                  </content>
                               </TitledPane>
-                           </children></AnchorPane>
+                           </children>
+                      </AnchorPane>
                       <AnchorPane>
-                           <children>
-                              <TableView prefHeight="150.0">
+                          <children>
+                          <TitledPane alignment="CENTER" animated="false" collapsible="false">
+                          <content>
+                              <TableView fx:id="itemHistory" styleClass="blue_style">
                                 <columns>
-                                  <TableColumn prefWidth="75.0" text="Id" />
-                                  <TableColumn prefWidth="75.0" text="Name" />
-                                    <TableColumn prefWidth="75.0" text="Price" />
-                                    <TableColumn prefWidth="75.0" text="Quantity" />
-                                    <TableColumn prefWidth="75.0" text="Sum" />
+                                    <TableColumn  text="Id">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="id" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn  text="Name">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="name" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn  text="Price">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="price" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn  text="Quantity">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="quantity" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn text="Sum">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="sum" />
+                                        </cellValueFactory>
+                                    </TableColumn>
                                 </columns>
                               </TableView>
+                          </content>
+                      </TitledPane>
                            </children></AnchorPane>
                     </items>
                   </SplitPane>
-               </children></AnchorPane>
+               </children>
+          </AnchorPane>
         </items>
       </SplitPane>
    </children>

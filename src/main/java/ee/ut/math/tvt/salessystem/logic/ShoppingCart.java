@@ -10,6 +10,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+
 public class ShoppingCart {
 
     private final SalesSystemDAO dao;
@@ -90,5 +91,11 @@ public class ShoppingCart {
     }
     public List<Transaction> getTransactions(){
         return transactions;
+    }
+    public List<Transaction> get10LastTransactions(){
+        return transactions.subList(Math.max(transactions.size()-11,0),transactions.size());
+    }
+    public List<SoldItem> get10LastSoldItems(){
+        return items.subList(Math.max(items.size()-11,0),items.size());
     }
 }

@@ -155,9 +155,19 @@ public class ConsoleUI {
         System.out.println("===========================");
     }
     private void showHistoryLast10(){
-        List<Transaction> history = cart.getTransactions();
 
-        if (history.isEmpty()) {
+        List<Transaction> history = cart.get10LastTransactions();
+        if(history.isEmpty()) System.out.println("No transactions found.");
+        else{
+            for(Transaction trans : history){
+                trans.showTransaction();
+                trans.showTransactionInfo();
+            }
+            System.out.println("===========================");
+            System.out.println("afnjksaf : " + cart.getAll());
+        }
+        //List<Transaction> history = cart.getTransactions();
+        /*if (history.isEmpty()) {
             System.out.println("No transactions found.");
         } else if (history.size() > 9) {
             System.out.println("=== Transaction History ===");
@@ -169,7 +179,7 @@ public class ConsoleUI {
             System.out.println("===========================");
         } else {
             showHistory();
-        }
+        }*/
     }
     public void showHistoryDates(){
         List<Transaction> history = cart.getTransactions();

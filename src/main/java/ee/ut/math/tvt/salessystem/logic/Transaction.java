@@ -11,6 +11,7 @@ public class Transaction {
     private final String time;
     private final double totalCost;
 
+
     public Transaction(List<SoldItem> items) {
         LocalDateTime now = LocalDateTime.now();
         String str = String.valueOf(now);
@@ -31,6 +32,10 @@ public class Transaction {
     public String getDate(){
         return date;
     }
+    public String getTime(){return time;}
+    public double getCost(){ return totalCost; }
+
+
     public void showTransaction(){
         System.out.println("Date: " + date + " Time: " + time + " Total: " + totalCost);
     }

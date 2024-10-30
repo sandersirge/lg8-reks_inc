@@ -4,10 +4,12 @@ import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
 import ee.ut.math.tvt.salessystem.logic.Transaction;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -48,12 +50,29 @@ public class HistoryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // TODO: implement
+        purchaseHistory.setPlaceholder(new Label("No purchases yet"));
+        itemHistory.setPlaceholder(new Label("No purchases yet"));
     }
 
-    //public void showBetweenDatesButtonClicked() TODO: make showBetweenDates work
+    public void showBetweenDatesButtonClicked(){
+        if(purchaseHistory!=null) {
+            purchaseHistory.setItems(FXCollections.observableList(shoppingCart.get10LastTransactions()));
+            itemHistory.setItems(FXCollections.observableList(shoppingCart.get10LastSoldItems()));
+        }
+    } //TODO: make showBetweenDates work
 
-    //public void showLast10ButtonClicked() TODO: make showLast10 work
+    public void showLast10ButtonClicked(){
+        if(purchaseHistory != null){
+        purchaseHistory.setItems(FXCollections.observableList(shoppingCart.get10LastTransactions()));
+            System.out.println(shoppingCart.get10LastSoldItems());
+        itemHistory.setItems(FXCollections.observableList(shoppingCart.get10LastSoldItems()));
+    }
+    }
 
-    //public void AllButtonClicked() TODO: make showAll work
+    public void AllButtonClicked(){
+        if(purchaseHistory != null){
+        purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getTransactions()));
+        itemHistory.setItems(FXCollections.observableList(shoppingCart.getAll()));
+    }
+    }
 }

@@ -12,6 +12,7 @@ public class SoldItem {
     private Integer quantity;
     private double price;
 
+
     public SoldItem() {
     }
 
