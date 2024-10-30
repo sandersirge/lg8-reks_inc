@@ -3,6 +3,8 @@ package ee.ut.math.tvt.salessystem.ui.controllers;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
+import ee.ut.math.tvt.salessystem.logic.Transaction;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -24,19 +26,19 @@ public class HistoryController implements Initializable {
     private static final Logger log = LogManager.getLogger(HistoryController.class);
 
     private final ShoppingCart shoppingCart;
-
+    @FXML
     private Button showBetweenDates;
-
+    @FXML
     private Button showLast10;
-
+    @FXML
     private Button showAll;
-
+    @FXML
     private DatePicker startDate; // COULD BE WRONG, DOUBLE CHECK
-
+    @FXML
     private DatePicker endDate; // COULD BE WRONG, DOUBLE CHECK
-
-    //private TableView<Transaction> purchaseHistory; TODO: waits until we create Transaction class
-
+    @FXML
+    private TableView<Transaction> purchaseHistory; //TODO: waits until we create Transaction class
+    @FXML
     private TableView<SoldItem> itemHistory;
 
     public HistoryController(SalesSystemDAO dao, ShoppingCart shoppingCart) {

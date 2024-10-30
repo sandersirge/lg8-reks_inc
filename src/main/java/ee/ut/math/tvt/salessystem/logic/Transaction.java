@@ -39,7 +39,7 @@ public class Transaction {
         System.out.println("-------------------------");
         for (SoldItem si : items) {
             sum += si.getSum();
-            System.out.println(si.getName() + " " + si.getPrice() + "Euro (" + si.getQuantity() + " items) Sum: " + si.getSum() + "Euro");
+            System.out.println("Id: " + si.getId() +" " +si.getName() + " " + si.getPrice() + "€ (" + si.getQuantity() + " items) Sum: " + si.getSum() + "€");
         }
         System.out.println("Total price: " + sum + "€");
         System.out.println("-------------------------");
