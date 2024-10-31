@@ -2,6 +2,7 @@ package ee.ut.math.tvt.salessystem.dao;
 
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,8 +10,10 @@ import java.util.List;
 public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     private final List<StockItem> stockItemList;
+    @Getter
     private final List<SoldItem> soldItemList;
     private Long lastId;
+
 
     public InMemorySalesSystemDAO() {
         List<StockItem> items = new ArrayList<StockItem>();
@@ -69,6 +72,8 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
             saveNewItem(stockItem);
         }
     }
+
+    ;
 
     @Override
     public void beginTransaction() {

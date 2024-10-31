@@ -15,6 +15,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 /**
@@ -51,13 +53,12 @@ public class HistoryController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         purchaseHistory.setPlaceholder(new Label("No purchases yet"));
-        itemHistory.setPlaceholder(new Label("No purchases yet"));
+        itemHistory.setPlaceholder(new Label("No content in table"));
     }
 
     public void showBetweenDatesButtonClicked(){
         if(purchaseHistory!=null) {
-            purchaseHistory.setItems(FXCollections.observableList(shoppingCart.get10LastTransactions()));
-            itemHistory.setItems(FXCollections.observableList(shoppingCart.get10LastSoldItems()));
+            purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getBetweenDates(startDate.getValue(),endDate.getValue())));
         }
     } //TODO: make showBetweenDates work
 
@@ -65,14 +66,14 @@ public class HistoryController implements Initializable {
         if(purchaseHistory != null){
         purchaseHistory.setItems(FXCollections.observableList(shoppingCart.get10LastTransactions()));
             System.out.println(shoppingCart.get10LastSoldItems());
-        itemHistory.setItems(FXCollections.observableList(shoppingCart.get10LastSoldItems()));
+        //itemHistory.setItems(FXCollections.observableList(shoppingCart.get10LastSoldItems()));
     }
     }
 
     public void AllButtonClicked(){
         if(purchaseHistory != null){
         purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getTransactions()));
-        itemHistory.setItems(FXCollections.observableList(shoppingCart.getAll()));
+        //itemHistory.setItems(FXCollections.observableList());
     }
     }
 }

@@ -1,14 +1,19 @@
 package ee.ut.math.tvt.salessystem.logic;
 
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
+import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class Transaction {
+    @Getter
     private final List<SoldItem> items;
+    @Getter
     private final String date;
+
     private final String time;
+    @Getter
     private final double totalCost;
 
 
@@ -29,12 +34,6 @@ public class Transaction {
         }
         return total;
     }
-    public String getDate(){
-        return date;
-    }
-    public String getTime(){return time;}
-    public double getCost(){ return totalCost; }
-
 
     public void showTransaction(){
         System.out.println("Date: " + date + " Time: " + time + " Total: " + totalCost);
@@ -49,5 +48,9 @@ public class Transaction {
         System.out.println("Total price: " + sum + "€");
         System.out.println("-------------------------");
     }
+    public String getTime(){
+        return time.substring(0,8);
+    }
+
 
 }

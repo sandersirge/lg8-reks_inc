@@ -60,7 +60,7 @@
                                           </TableColumn>
                                           <TableColumn text="Total">
                                               <cellValueFactory>
-                                                  <PropertyValueFactory property="cost" />
+                                                  <PropertyValueFactory property="totalCost" />
                                               </cellValueFactory>
                                           </TableColumn>
                                       </columns>

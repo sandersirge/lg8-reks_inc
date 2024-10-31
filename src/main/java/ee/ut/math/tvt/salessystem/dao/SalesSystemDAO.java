@@ -44,4 +44,5 @@ public interface SalesSystemDAO {
     void rollbackTransaction();
 
     void commitTransaction();
+
 }

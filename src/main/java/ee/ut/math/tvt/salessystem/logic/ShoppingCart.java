@@ -5,8 +5,12 @@ import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+
+import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -15,6 +19,7 @@ public class ShoppingCart {
 
     private final SalesSystemDAO dao;
     private final List<SoldItem> items = new ArrayList<>();
+    @Getter
     private final List<Transaction> transactions = new ArrayList<>();
 
     private static final Logger log = LogManager.getLogger(ShoppingCart.class);
@@ -89,11 +94,18 @@ public class ShoppingCart {
             throw e;
         }
     }
-    public List<Transaction> getTransactions(){
-        return transactions;
-    }
+
     public List<Transaction> get10LastTransactions(){
         return transactions.subList(Math.max(transactions.size()-11,0),transactions.size());
+    }
+    public List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate){
+        List<Transaction> betweenDates = new ArrayList<>();
+        for (Transaction transaction : transactions) {
+            if(!LocalDate.parse(transaction.getDate()).isBefore(startDate) && LocalDate.parse(transaction.getDate()).isBefore(endDate.plusDays(1))){
+                betweenDates.add(transaction);
+            }
+        }
+        return betweenDates;
     }
     public List<SoldItem> get10LastSoldItems(){
         return items.subList(Math.max(items.size()-11,0),items.size());
