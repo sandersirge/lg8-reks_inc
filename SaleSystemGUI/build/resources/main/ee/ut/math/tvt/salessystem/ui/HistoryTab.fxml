@@ -46,7 +46,7 @@
                            <children>
                               <TitledPane alignment="CENTER" animated="false" collapsible="false"  text="Purchase history" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="20.0">
                                  <content>
-                                    <TableView fx:id="purchaseHistory" styleClass="blue_style" prefHeight="150">
+                                    <TableView fx:id="purchaseHistory"  styleClass="blue_style" prefHeight="150">
                                       <columns>
                                           <TableColumn text="Date">
                                               <cellValueFactory>

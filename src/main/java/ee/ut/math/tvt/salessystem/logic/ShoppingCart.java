@@ -96,7 +96,7 @@ public class ShoppingCart {
     }
 
     public List<Transaction> get10LastTransactions(){
-        return transactions.subList(Math.max(transactions.size()-11,0),transactions.size());
+        return transactions.subList(Math.max(transactions.size()-10,0),transactions.size());
     }
     public List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate){
         List<Transaction> betweenDates = new ArrayList<>();
@@ -108,6 +108,6 @@ public class ShoppingCart {
         return betweenDates;
     }
     public List<SoldItem> get10LastSoldItems(){
-        return items.subList(Math.max(items.size()-11,0),items.size());
+        return items.subList(Math.max(items.size()-10,0),items.size());
     }
 }
