@@ -1,5 +1,6 @@
 package ee.ut.math.tvt.salessystem.dao;
 
+import ee.ut.math.tvt.salessystem.SalesSystemException;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 import lombok.Getter;
@@ -9,6 +10,8 @@ import java.util.List;
 
 public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
+    private boolean beginCalled = false;
+    private boolean commitCalled = false;
     private final List<StockItem> stockItemList;
     @Getter
     private final List<SoldItem> soldItemList;
@@ -77,13 +80,19 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     @Override
     public void beginTransaction() {
+        if (beginCalled) throw new SalesSystemException("Transaction has already begun!");
+        beginCalled = true;
     }
 
     @Override
     public void rollbackTransaction() {
+        if (!beginCalled) throw new SalesSystemException("Cannot rollback transaction! There are no active transactions!");
     }
 
     @Override
     public void commitTransaction() {
+        if (!beginCalled) throw new SalesSystemException("Transaction has not begun! Cannot commit anything!");
+        if (commitCalled) throw new SalesSystemException("Transaction has already been commited!");
+        commitCalled = true;
     }
 }
