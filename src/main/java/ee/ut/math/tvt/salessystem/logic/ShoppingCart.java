@@ -34,7 +34,9 @@ public class ShoppingCart {
     public void addItem(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
         if (item.getQuantity()<=stockItem.getQuantity()) {
-            if (item.getQuantity() < 0) throw new SalesSystemException("Quantity cannot be negative!");
+            if (item.getQuantity() < 0) {
+                throw new SalesSystemException("Quantity cannot be negative!");
+            }
             for (SoldItem item1 : items) {
                 if (item1.getStockItem().getId().equals(item.getStockItem().getId())) {
                     // Increase the quantity of the existing item in the cart
@@ -46,7 +48,7 @@ public class ShoppingCart {
             items.add(item);
         }
         else {
-            log.debug("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+            log.error("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
         }
         log.debug("Added " + item.getName() + " quantity of " + item.getQuantity());
     }

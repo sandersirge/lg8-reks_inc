@@ -84,7 +84,7 @@ public class HistoryController implements Initializable {
         if(purchaseHistory!=null) {
             purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getBetweenDates(startDate.getValue(),endDate.getValue())));
         }
-    } //TODO: make showBetweenDates work
+    }
 
 
     private void updateItemTable(Transaction transaction){

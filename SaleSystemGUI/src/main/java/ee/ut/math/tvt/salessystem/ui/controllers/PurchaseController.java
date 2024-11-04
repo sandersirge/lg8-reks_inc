@@ -13,6 +13,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -81,6 +83,7 @@ public class PurchaseController implements Initializable {
             enableInputs();
         } catch (SalesSystemException e) {
             log.error(e.getMessage(), e);
+
         }
     }
 
@@ -166,9 +169,18 @@ public class PurchaseController implements Initializable {
             try {
                 quantity = Integer.parseInt(quantityField.getText());
             } catch (NumberFormatException e) {
+                error("Error", "Quantity has to be an integral number! Setting quantity to 1.");
                 quantity = 1;
             }
-            shoppingCart.addItem(new SoldItem(stockItem, quantity));
+            if (quantity < 1) {
+                error("Error", "Quantity has to be a positive number!");
+            }
+            else if (stockItem.getQuantity() < quantity) {
+                error("Error", "You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+            }
+            else {
+                shoppingCart.addItem(new SoldItem(stockItem, quantity));
+            }
             purchaseTableView.refresh();
         }
     }
@@ -192,5 +204,11 @@ public class PurchaseController implements Initializable {
         quantityField.setText("1");
         nameField.setText("");
         priceField.setText("");
+    }
+    public void error(String title, String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setContentText(message);
+        alert.showAndWait(); // Shows the error until the user closes the pop-up window
     }
 }
