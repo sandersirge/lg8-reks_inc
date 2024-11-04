@@ -21,7 +21,7 @@ public class ShoppingCartTest {
         testDAO = new InMemorySalesSystemDAO();
         testCart = new ShoppingCart(testDAO);
         testExistingStockItem = new StockItem(1L, "Lays chips", "Potato chips", 11.0, 5);
-        testNewStockItem = new StockItem(0L, "Estrella chips", "Potato chips", 11.0, 5);
+        testNewStockItem = new StockItem(5L, "Estrella chips", "Potato chips", 11.0, 5);
     }
     @Test
     public void testAddingItemBeginsAndCommitsTransaction () {
@@ -43,7 +43,8 @@ public class ShoppingCartTest {
     @Test
     public void testAddingExistingItem () {
         // TODO: check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
-        int amountBeforeDAO = testDAO.findStockItem(1L).getQuantity();
+        testDAO.saveNewItem(testNewStockItem);
+        int amountBeforeDAO = testDAO.findStockItem(5L).getQuantity();
         testSoldItem = new SoldItem(testNewStockItem, 1);
         testCart.addItem(testSoldItem);
         int amountAfterDAO = testDAO.findStockItem(1L).getQuantity();
