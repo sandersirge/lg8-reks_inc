@@ -7,7 +7,7 @@
 
 <AnchorPane  xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
    <children>
-      <SplitPane dividerPositions="0.3" orientation="VERTICAL" prefHeight="300.0">
+      <SplitPane dividerPositions="0.9" orientation="VERTICAL" prefHeight="300.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <items>
           <AnchorPane prefHeight="150.0"  styleClass=".background" SplitPane.resizableWithParent="false">
                <children>
@@ -40,11 +40,11 @@
                </children></AnchorPane>
           <AnchorPane>
                <children>
-                  <SplitPane dividerPositions="0.2" orientation="VERTICAL">
+                  <SplitPane dividerPositions="0.4" orientation="VERTICAL" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <items>
                       <AnchorPane>
                            <children>
-                              <TitledPane alignment="CENTER" animated="false" collapsible="false"  text="Purchase history" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="20.0">
+                              <TitledPane alignment="CENTER" animated="false" collapsible="false"  text="Purchase history" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                                  <content>
                                     <TableView fx:id="purchaseHistory"  styleClass="blue_style" prefHeight="150">
                                       <columns>
@@ -74,9 +74,9 @@
                       </AnchorPane>
                       <AnchorPane>
                           <children>
-                          <TitledPane alignment="CENTER" animated="false" collapsible="false">
+                          <TitledPane alignment="CENTER" animated="false" collapsible="false" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0">
                           <content>
-                              <TableView fx:id="itemHistory" styleClass="blue_style">
+                              <TableView fx:id="itemHistory" styleClass="blue_style" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                 <columns>
                                     <TableColumn  text="Id">
                                         <cellValueFactory>
