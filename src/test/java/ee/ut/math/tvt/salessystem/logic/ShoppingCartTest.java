@@ -15,9 +15,10 @@ public class ShoppingCartTest {
     private ShoppingCart testCart;
     private SoldItem testSoldItem;
     private StockItem testStockItem;
+    private SalesSystemDAO testDAO;
     @BeforeEach
     public void setUp() {
-        SalesSystemDAO testDAO = new InMemorySalesSystemDAO();
+        testDAO = new InMemorySalesSystemDAO();
         testCart = new ShoppingCart(testDAO);
         testStockItem = new StockItem(1L, "Lays chips", "Potato chips", 11.0, 5);
     }
@@ -31,7 +32,15 @@ public class ShoppingCartTest {
     }
     @Test
     public void testAddingExistingItem () {
-        // TODO: check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
+        // TODO: check that adding an existing item increases the quantity and the saveStockItem method of the DAO is not called
+        int amountBeforeDAO = testDAO.findStockItem(1L).getQuantity();
+        testSoldItem = new SoldItem(testStockItem, 1);
+        testCart.addItem(testSoldItem);
+        int amountAfterDAO = testDAO.findStockItem(1L).getQuantity();
+        int amountBeforeCart = testCart.getAll().size();
+        testCart.addItem(testSoldItem);
+        int amountAfterCart = testCart.getAll().size();
+        assertEquals(amountBeforeDAO - amountBeforeCart, amountAfterDAO - amountAfterCart);
     }
     @Test
     public void testAddingItemWithNegativeQuantity () {
