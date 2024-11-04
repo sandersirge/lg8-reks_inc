@@ -72,9 +72,13 @@ public class ConsoleUI {
                 if (stockItem != null) {
                     System.out.print("Enter product quantity: ");
                     int quantity = Integer.parseInt(reader.readLine());
-
-                    stockItem.setQuantity(stockItem.getQuantity() + quantity);
-                    System.out.println("Product added successfully with ID " + stockItem.getId());
+                    if (quantity > 0) {
+                        stockItem.setQuantity(stockItem.getQuantity() + quantity);
+                        System.out.println("Product added successfully with ID " + stockItem.getId());
+                    }
+                    else {
+                        System.out.println("Quantity must be positive! Try again.");
+                    }
                 }
                 else { // Used if-else statements because apparently nullpointerexception catching is not advised
                     log.error("User added an id that doesn't exist.");
@@ -91,14 +95,23 @@ public class ConsoleUI {
 
                 System.out.print("Enter product price: ");
                 double price = Double.parseDouble(reader.readLine());
+                if (price > 0) {
+                    System.out.print("Enter product quantity: ");
+                    int quantity = Integer.parseInt(reader.readLine());
 
-                System.out.print("Enter product quantity: ");
-                int quantity = Integer.parseInt(reader.readLine());
+                    if (quantity > 0) {
+                        stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
+                        dao.saveStockItem(stockItem);
+                        System.out.println("Product added successfully with ID " + stockItem.getId());
+                    }
+                    else {
+                        System.out.println("Quantity must be positive! Try again.");
+                    }
+                }
+                else {
+                    System.out.println("Price must be positive! Try again.");
+                }
 
-
-                stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
-                dao.saveStockItem(stockItem);
-                System.out.println("Product added successfully with ID " + stockItem.getId());
             }
 
         } catch (IOException | NumberFormatException e) {
