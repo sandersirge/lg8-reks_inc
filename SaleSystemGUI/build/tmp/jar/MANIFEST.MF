@@ -2,19 +2,19 @@ Manifest-Version: 1.0
 Implementation-Title: Gradle Quickstart
 Implementation-Version: 1.0
 Main-Class: ee.ut.math.tvt.salessystem.ui.SalesSystemUI
-Class-Path: file:/C:/Users/ssander/IdeaProjects/lg8-reks_inc/build/libs/
- lg8-reks_inc-1.0.jar file:/C:/Users/ssander/.gradle/caches/modules-2/fi
- les-2.1/org.apache.logging.log4j/log4j-core/2.23.1/905802940e2c78042d75
- b837c136ac477d2b4e4d/log4j-core-2.23.1.jar file:/C:/Users/ssander/.grad
- le/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.23.1
- /9c15c29c526d9c6783049c0a77722693c66706e1/log4j-api-2.23.1.jar file:/C:
- /Users/ssander/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-fx
- ml/17/8d79ed85fa9dde644d4b37d93a02a2ef2818769/javafx-fxml-17-win.jar fi
- le:/C:/Users/ssander/.gradle/caches/modules-2/files-2.1/org.openjfx/jav
- afx-controls/17/efc0f4edde079c22987064922530c67fa1350a9b/javafx-control
- s-17-win.jar file:/C:/Users/ssander/.gradle/caches/modules-2/files-2.1/
- org.openjfx/javafx-graphics/17/2c56d252b97eba8b42f049c6ce145172d744ce08
- /javafx-graphics-17-win.jar file:/C:/Users/ssander/.gradle/caches/modul
- es-2/files-2.1/org.openjfx/javafx-base/17/b63b9696f73009ca5002f49ec4db7
- 3576e2de168/javafx-base-17-win.jar
+Class-Path: file:/C:/Users/karle/IdeaProjects/SE/master/build/libs/maste
+ r-1.0.jar file:/C:/Users/karle/.gradle/caches/modules-2/files-2.1/org.a
+ pache.logging.log4j/log4j-core/2.23.1/905802940e2c78042d75b837c136ac477
+ d2b4e4d/log4j-core-2.23.1.jar file:/C:/Users/karle/.gradle/caches/modul
+ es-2/files-2.1/org.apache.logging.log4j/log4j-api/2.23.1/9c15c29c526d9c
+ 6783049c0a77722693c66706e1/log4j-api-2.23.1.jar file:/C:/Users/karle/.g
+ radle/caches/modules-2/files-2.1/org.openjfx/javafx-fxml/17/8d79ed85fa9
+ dde644d4b37d93a02a2ef2818769/javafx-fxml-17-win.jar file:/C:/Users/karl
+ e/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-controls/17/efc
+ 0f4edde079c22987064922530c67fa1350a9b/javafx-controls-17-win.jar file:/
+ C:/Users/karle/.gradle/caches/modules-2/files-2.1/org.openjfx/javafx-gr
+ aphics/17/2c56d252b97eba8b42f049c6ce145172d744ce08/javafx-graphics-17-w
+ in.jar file:/C:/Users/karle/.gradle/caches/modules-2/files-2.1/org.open
+ jfx/javafx-base/17/b63b9696f73009ca5002f49ec4db73576e2de168/javafx-base
+ -17-win.jar
 

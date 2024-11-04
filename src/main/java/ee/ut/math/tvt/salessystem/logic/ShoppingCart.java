@@ -110,4 +110,6 @@ public class ShoppingCart {
     public List<SoldItem> get10LastSoldItems(){
         return items.subList(Math.max(items.size()-10,0),items.size());
     }
+
+
 }

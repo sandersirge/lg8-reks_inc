@@ -47,26 +47,29 @@ public class StockController implements Initializable {
     public void addItemClicked() {
         try {
             Long id = null;
-            try {
+            if (!productCode.getText().trim().isEmpty()) { // Checks if the id field is empty or not
                 id = Long.parseLong(productCode.getText()); // Parse the text to a long object
-            } catch (NumberFormatException e) {
-                // Handle the case where the productCode cannot be parsed to a Long
-                //System.out.println("You didn't add an ID. Setting ID to 0.");
-
-                log.debug("You didn't add an ID. Setting ID to 0.");
-                id = 0L;
             }
+            else { // Otherwise...
+                id = 0L; // Changes the id to 0L, so it wouldn't trigger the NumberFormatException when checking if the product exists
+            }
+            StockItem stockItem = dao.findStockItem(id);
+            if (stockItem != null) {
+                int quantity = Integer.parseInt(productQuantity.getText());
+                if (quantity < 1) throw new NumberFormatException();
+                stockItem.setQuantity(stockItem.getQuantity() + quantity);
+                log.info("New quantity for item ID " + stockItem.getId() + ": " + stockItem.getQuantity());
+            }
+            else {
+                String name = productName.getText();
+                double price = Double.parseDouble(productPrice.getText());
+                int quantity = Integer.parseInt(productQuantity.getText());
+                if (quantity < 1 || price < 0) throw new NumberFormatException();
 
-            String name = productName.getText();
-            double price = Double.parseDouble(productPrice.getText());
-            int quantity = Integer.parseInt(productQuantity.getText());
-
-            if (quantity < 1) throw new NumberFormatException();
-
-            StockItem stockItem = new StockItem(id, name, "description", price, quantity);
-            log.info("Added new item" + stockItem);
-            dao.saveStockItem(stockItem);
-
+                stockItem = new StockItem(id, name, "description", price, quantity);
+                log.info("Added new item" + stockItem);
+                dao.saveStockItem(stockItem);
+            }
             clearInputFields();
             refreshStockItems();
         } catch (NumberFormatException e) {

@@ -68,24 +68,38 @@ public class ConsoleUI {
             if (existing.equals("yes")) {
                 System.out.println("Enter product id:"); // Asks for id for an existing product
                 id = Long.parseLong(reader.readLine());
+                stockItem = dao.findStockItem(id);
+                if (stockItem != null) {
+                    System.out.print("Enter product quantity: ");
+                    int quantity = Integer.parseInt(reader.readLine());
+
+                    stockItem.setQuantity(stockItem.getQuantity() + quantity);
+                    System.out.println("Product added successfully with ID " + stockItem.getId());
+                }
+                else { // Used if-else statements because apparently nullpointerexception catching is not advised
+                    log.error("User added an id that doesn't exist.");
+                    System.out.println("Add an ID that exists.");
+                }
             }
             // If user didn't enter yes, there won't be any need to ask for product ID, it's automatically generated
-            System.out.print("Enter product name: ");
-            String name = reader.readLine();
+            else {
+                System.out.print("Enter product name: ");
+                String name = reader.readLine();
 
-            System.out.print("Enter product description: ");
-            String description = reader.readLine();
+                System.out.print("Enter product description: ");
+                String description = reader.readLine();
 
-            System.out.print("Enter product price: ");
-            double price = Double.parseDouble(reader.readLine());
+                System.out.print("Enter product price: ");
+                double price = Double.parseDouble(reader.readLine());
 
-            System.out.print("Enter product quantity: ");
-            int quantity = Integer.parseInt(reader.readLine());
+                System.out.print("Enter product quantity: ");
+                int quantity = Integer.parseInt(reader.readLine());
 
 
-            stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
-            dao.saveStockItem(stockItem);
-            System.out.println("Product added successfully with ID " + stockItem.getId());
+                stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
+                dao.saveStockItem(stockItem);
+                System.out.println("Product added successfully with ID " + stockItem.getId());
+            }
 
         } catch (IOException | NumberFormatException e) {
             log.error("Error while adding product: " + e.getMessage(), e);
