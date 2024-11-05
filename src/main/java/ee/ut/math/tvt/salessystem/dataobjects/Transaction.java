@@ -1,4 +1,4 @@
-package ee.ut.math.tvt.salessystem.logic;
+package ee.ut.math.tvt.salessystem.dataobjects;
 
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import lombok.Getter;
