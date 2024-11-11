@@ -41,11 +41,13 @@ public class StockController implements Initializable {
     private static final Logger log = LogManager.getLogger(StockController.class);
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        log.debug("StockController is initialized");
         refreshStockItems();
     }
 
     @FXML
     public void addItemClicked() {
+        log.debug("add Item button is clicked in Stock Controller");
         try {
             Long id = null;
             if (!productCode.getText().trim().isEmpty()) { // Checks if the id field is empty or not
@@ -59,7 +61,7 @@ public class StockController implements Initializable {
                 int quantity = Integer.parseInt(productQuantity.getText());
                 if (quantity < 1) throw new NumberFormatException();
                 stockItem.setQuantity(stockItem.getQuantity() + quantity);
-                log.info("New quantity for item ID " + stockItem.getId() + ": " + stockItem.getQuantity());
+                log.debug("New quantity for item ID " + stockItem.getId() + ": " + stockItem.getQuantity());
             }
             else {
                 String name = productName.getText();
@@ -68,7 +70,7 @@ public class StockController implements Initializable {
                 if (quantity < 1 || price < 0) throw new NumberFormatException();
 
                 stockItem = new StockItem(id, name, "description", price, quantity);
-                log.info("Added new item" + stockItem);
+                log.debug("Added new item" + stockItem);
                 dao.saveStockItem(stockItem);
             }
             clearInputFields();
@@ -88,6 +90,7 @@ public class StockController implements Initializable {
 
     @FXML
     public void refreshButtonClicked() {
+        log.debug("refreshStockItems() is called");
         refreshStockItems();
     }
 
@@ -96,6 +99,7 @@ public class StockController implements Initializable {
         warehouseTableView.refresh();
     }
     private void error(String title, String message) {
+
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
         alert.setContentText(message);

@@ -1,14 +1,17 @@
 package ee.ut.math.tvt.salessystem.dataobjects;
 
 
+import jakarta.persistence.Entity;
 import lombok.Getter;
 
 /**
  * Already bought StockItem. SoldItem duplicates name and price for preserving history.
  */
 public class SoldItem {
+
     @Getter
     private Long id;
+
     private StockItem stockItem;
     @Getter
     private String name;

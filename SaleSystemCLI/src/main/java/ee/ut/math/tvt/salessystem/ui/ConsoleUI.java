@@ -42,6 +42,7 @@ public class ConsoleUI {
         SalesSystemDAO dao = new InMemorySalesSystemDAO();
         ConsoleUI console = new ConsoleUI(dao);
         console.run();
+
     }
 
     /**
@@ -51,11 +52,13 @@ public class ConsoleUI {
         System.out.println("===========================");
         System.out.println("=       Sales System      =");
         System.out.println("===========================");
+        log.info("CLI is running");
         printUsage();
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         while (true) {
             System.out.print("> ");
             processCommand(in.readLine().trim().toLowerCase());
+            log.debug("");
             System.out.println("Done. ");
         }
     }
@@ -66,6 +69,7 @@ public class ConsoleUI {
             System.out.println("Do you want to add a already existing product? Type 'yes' if so.");
             String existing = reader.readLine();
             if (existing.equals("yes")) {
+                log.debug("addItem() is used and user wants to add existing product");
                 System.out.println("Enter product id:"); // Asks for id for an existing product
                 id = Long.parseLong(reader.readLine());
                 stockItem = dao.findStockItem(id);
@@ -73,20 +77,23 @@ public class ConsoleUI {
                     System.out.print("Enter product quantity: ");
                     int quantity = Integer.parseInt(reader.readLine());
                     if (quantity > 0) {
+                        log.debug("addItem() is used and user wants to add existing product with positive quantity");
                         stockItem.setQuantity(stockItem.getQuantity() + quantity);
                         System.out.println("Product added successfully with ID " + stockItem.getId());
                     }
                     else {
                         System.out.println("Quantity must be positive! Try again.");
+                        log.debug("addItem() is used and user wants to add existing product with negative quantity");
                     }
                 }
                 else { // Used if-else statements because apparently nullpointerexception catching is not advised
-                    log.error("User added an id that doesn't exist.");
+                    log.debug("User added an id that doesn't exist.");
                     System.out.println("Add an ID that exists.");
                 }
             }
             // If user didn't enter yes, there won't be any need to ask for product ID, it's automatically generated
             else {
+                log.debug("addItem() is used and user wants to add new product");
                 System.out.print("Enter product name: ");
                 String name = reader.readLine();
 
@@ -103,13 +110,16 @@ public class ConsoleUI {
                         stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
                         dao.saveStockItem(stockItem);
                         System.out.println("Product added successfully with ID " + stockItem.getId());
+                        log.debug("addItem() is used and user wants to add new product with correct data");
                     }
                     else {
                         System.out.println("Quantity must be positive! Try again.");
+                        log.debug("addItem() is used and user wants to add new product with negative quantity");
                     }
                 }
                 else {
                     System.out.println("Price must be positive! Try again.");
+                    log.debug("addItem() is used and user wants to add new product with negative price");
                 }
 
             }
@@ -162,6 +172,7 @@ public class ConsoleUI {
         System.out.println("-------------------------");
     }
     private void showTeam() {
+
         bundle = ResourceBundle.getBundle("application");
         System.out.println("Team name: " + bundle.getString("team.name"));
         System.out.println("Team leader: " +bundle.getString("team.leader"));
@@ -193,20 +204,6 @@ public class ConsoleUI {
             System.out.println("===========================");
             System.out.println("afnjksaf : " + cart.getAll());
         }
-        //List<Transaction> history = cart.getTransactions();
-        /*if (history.isEmpty()) {
-            System.out.println("No transactions found.");
-        } else if (history.size() > 9) {
-            System.out.println("=== Transaction History ===");
-            for (int i = history.size()-1; history.size()-11<i; i--) {
-                Transaction trans = history.get(i);
-                trans.showTransaction();
-                trans.showTransactionInfo();
-            }
-            System.out.println("===========================");
-        } else {
-            showHistory();
-        }*/
     }
     public void showHistoryDates(){
         List<Transaction> history = cart.getTransactions();
@@ -292,47 +289,61 @@ public class ConsoleUI {
     private void processCommand(String command) {
         String[] c = command.split(" ");
 
-        if (c[0].equals("h"))
+        if (c[0].equals("h")) {
+            log.debug("printUsage() is called");
             printUsage();
-        else if (c[0].equals("q"))
+        } else if (c[0].equals("q")) {
+            log.debug("Application is closing");
             System.exit(0);
-        else if (c[0].equals("w"))
+        }else if (c[0].equals("w")) {
+            log.debug("showStock() is called");
             showStock();
-        else if (c[0].equals("c"))
+        }else if (c[0].equals("c")) {
+            log.debug("showCart is called");
             showCart();
-        else if (c[0].equals("p"))
+        }else if (c[0].equals("p")){
+            log.debug("cart.submitCurrentPurchase() is called");
             cart.submitCurrentPurchase();
-        else if (c[0].equals("r"))
+        }else if (c[0].equals("r")) {
+            log.debug("cart.cancelCurrentPurchase() is called");
             cart.cancelCurrentPurchase();
-        else if (c[0].equals("add")) {
+        }else if (c[0].equals("add")) {
+            log.debug("addItem() is called");
             addItem();
         } else if (c[0].equals("t")) {
+            log.debug("showTeam() is called");
             showTeam();
         } else if (c[0].equals("his") && c.length == 2) {
             try {
                 if (c[1].equals("all")) {
+                    log.debug("showHistory() is called (shows all the history)");
                     showHistory();
                 } else if (c[1].equals("10")) {
+                    log.debug("showHistoryLast10() is called");
                     showHistoryLast10();
                 } else if (c[1].equals("dates")) {
+                    log.debug("showHistoryDates() is called");
                     showHistoryDates();
                 }
 
             }catch (SalesSystemException | NoSuchElementException e) {
-                log.error(e.getMessage(), e);
+                log.debug("Command wasn't found");
             }
         } else if (c[0].equals("a") && c.length == 3) {
             try {
+                log.debug("Short version of adding item to the cart is called");
                 long idx = Long.parseLong(c[1]);
                 int amount = Integer.parseInt(c[2]);
                 StockItem item = dao.findStockItem(idx);
                 if (item != null) {
                     cart.addItem(new SoldItem(item, amount));
                 } else {
+                    log.debug("user tried to add product with unknown id");
                     System.out.println("no stock item with id " + idx);
                 }
             } catch (SalesSystemException | NoSuchElementException e) {
-                log.error(e.getMessage(), e);
+                log.debug("User tried to add product to cart but the command was wrong");
+                System.out.println("unknown command");
             }
         } else {
             System.out.println("unknown command");

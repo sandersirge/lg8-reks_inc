@@ -41,7 +41,7 @@ public class HistoryController implements Initializable {
     @FXML
     private DatePicker endDate; // COULD BE WRONG, DOUBLE CHECK
     @FXML
-    private TableView<Transaction> purchaseHistory; //TODO: waits until we create Transaction class
+    private TableView<Transaction> purchaseHistory;
     @FXML
     private TableView<SoldItem> itemHistory;
 
@@ -52,6 +52,7 @@ public class HistoryController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        log.info("initializing HistoryController");
         startDate.setValue(LocalDate.now().minusDays(1));
         endDate.setValue(LocalDate.now());
         purchaseHistory.setPlaceholder(new Label("No purchases yet"));
@@ -68,15 +69,9 @@ public class HistoryController implements Initializable {
                 }));
     }
 
-    /* tableView1.getSelectionModel().selectedItemProperty().addListener(
-            (ObservableValue<? extends YourType1> obs, YourType1 oldSelection, YourType1 newSelection) -> {
-                if (newSelection != null) {
-                    updateSecondaryTable(newSelection);
-                }
-            }
-        );*/
 
     public void showBetweenDatesButtonClicked(){
+        log.debug("showBetweenDatesButtonClicked() is called");
         if(purchaseHistory!=null) {
             purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getBetweenDates(startDate.getValue(),endDate.getValue())));
         }
@@ -84,12 +79,14 @@ public class HistoryController implements Initializable {
 
 
     private void updateItemTable(Transaction transaction){
+        log.debug("updateItemTable() is called");
         System.out.println(transaction);
         if(transaction == null) itemHistory.setPlaceholder(new Label("No content in table"));
         else itemHistory.setItems(FXCollections.observableList(transaction.getItems()));
     }
 
     public void showLast10ButtonClicked(){
+        log.debug("showLast10ButtonClicked() is called");
         if(purchaseHistory != null){
         purchaseHistory.setItems(FXCollections.observableList(shoppingCart.get10LastTransactions()));
             System.out.println(shoppingCart.get10LastSoldItems());
@@ -98,6 +95,7 @@ public class HistoryController implements Initializable {
     }
 
     public void AllButtonClicked(){
+        log.debug("AllButtonClicked() is called");
         if(purchaseHistory != null){
         purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getTransactions()));
 

@@ -39,6 +39,7 @@ public class TeamController implements Initializable {
     }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        log.info("Team controller is initialized");
         // Load application.properties file as a ResourceBundle
         bundle = ResourceBundle.getBundle("application");
 

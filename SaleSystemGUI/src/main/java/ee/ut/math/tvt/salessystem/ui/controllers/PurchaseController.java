@@ -59,7 +59,7 @@ public class PurchaseController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
+        log.info("PurchaseController is initialized");
         cancelPurchase.setDisable(true);
         submitPurchase.setDisable(true);
         purchaseTableView.setItems(FXCollections.observableList(shoppingCart.getAll()));
@@ -69,6 +69,7 @@ public class PurchaseController implements Initializable {
             @Override
             public void changed(ObservableValue<? extends Boolean> arg0, Boolean oldPropertyValue, Boolean newPropertyValue) {
                 if (!newPropertyValue) {
+                    log.debug("fillInputsBySelectedStockItem() is called");
                     fillInputsBySelectedStockItem();
                 }
             }
@@ -78,11 +79,11 @@ public class PurchaseController implements Initializable {
     /** Event handler for the <code>new purchase</code> event. */
     @FXML
     protected void newPurchaseButtonClicked() {
-        log.info("New sale process started");
+        log.debug("New sale process started");
         try {
             enableInputs();
         } catch (SalesSystemException e) {
-            log.error(e.getMessage(), e);
+            log.debug("Couldn't start a new sales process");
 
         }
     }
@@ -92,9 +93,10 @@ public class PurchaseController implements Initializable {
      */
     @FXML
     protected void cancelPurchaseButtonClicked() {
-        log.info("Sale cancelled");
+        log.debug("Sale cancelled");
         try {
             shoppingCart.cancelCurrentPurchase();
+            log.debug("disableButtons() is called");
             disableInputs();
             purchaseTableView.refresh();
         } catch (SalesSystemException e) {
@@ -107,19 +109,19 @@ public class PurchaseController implements Initializable {
      */
     @FXML
     protected void submitPurchaseButtonClicked() {
-        log.info("Sale complete");
         try {
             log.debug("Contents of the current basket:\n" + shoppingCart.getAll());
             shoppingCart.submitCurrentPurchase();
             disableInputs();
             purchaseTableView.refresh();
         } catch (SalesSystemException e) {
-            log.error(e.getMessage(), e);
+            log.debug("submitPurchaseButtonClicked() wasn't able to submit purchase");
         }
     }
 
     // switch UI to the state that allows to proceed with the purchase
     private void enableInputs() {
+        log.debug("enableInputs() is called");
         resetProductField();
         disableProductField(false);
         cancelPurchase.setDisable(false);
@@ -137,6 +139,7 @@ public class PurchaseController implements Initializable {
     }
 
     private void fillInputsBySelectedStockItem() {
+        log.debug("getStockItemByBarcode() is called");
         StockItem stockItem = getStockItemByBarcode();
         if (stockItem != null) {
             nameField.setText(stockItem.getName());
@@ -163,6 +166,7 @@ public class PurchaseController implements Initializable {
     @FXML
     public void addItemEventHandler() {
         // add chosen item to the shopping cart.
+        log.debug("addItemEventHandler() is used");
         StockItem stockItem = getStockItemByBarcode();
         if (stockItem != null) {
             int quantity;
