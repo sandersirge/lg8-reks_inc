@@ -18,6 +18,7 @@ import org.apache.logging.log4j.Logger;
 public class ShoppingCart {
 
     private final SalesSystemDAO dao;
+    @Getter
     private final List<SoldItem> items = new ArrayList<>();
     @Getter
     private final List<Transaction> transactions = new ArrayList<>();
@@ -31,6 +32,7 @@ public class ShoppingCart {
     /**
      * Add new SoldItem to table.
      */
+
     public void addItem(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
         if (item.getQuantity()<=stockItem.getQuantity()) {

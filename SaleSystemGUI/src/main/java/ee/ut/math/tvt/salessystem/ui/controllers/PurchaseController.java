@@ -179,12 +179,14 @@ public class PurchaseController implements Initializable {
             if (quantity < 1) {
                 error("Error", "Quantity has to be a positive number!");
             }
-            else if (stockItem.getQuantity() < quantity) {
-                error("Error", "You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+            for (SoldItem item : shoppingCart.getItems()) {
+
+                if (stockItem.getQuantity() < quantity + item.getQuantity()) {
+                    error("Error", "You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+                }
             }
-            else {
-                shoppingCart.addItem(new SoldItem(stockItem, quantity));
-            }
+            shoppingCart.addItem(new SoldItem(stockItem, quantity));
+
             purchaseTableView.refresh();
         }
     }
