@@ -34,11 +34,16 @@ public class ShoppingCart {
     public void addItem(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
         if (item.getQuantity()<=stockItem.getQuantity()) {
-            if (item.getQuantity() < 0) {
+            if (item.getQuantity() < 0) { //Checks if item quantity is not negative
                 throw new SalesSystemException("Quantity cannot be negative!");
             }
+
             for (SoldItem item1 : items) {
-                if (item1.getStockItem().getId().equals(item.getStockItem().getId())) {
+
+                if (item1.getStockItem().getId().equals(item.getStockItem().getId())) { //Checks if quantity in cart is lower than in stock
+                    if (item.getQuantity() + item1.getQuantity() > stockItem.getQuantity()) {
+                        throw new SalesSystemException("Quantity cannot be greater than stock item quantity!");
+                    }
                     // Increase the quantity of the existing item in the cart
                     item1.setQuantity(item1.getQuantity() + item.getQuantity());
                     return;

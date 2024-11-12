@@ -343,7 +343,7 @@ public class ConsoleUI {
                 }
             } catch (SalesSystemException | NoSuchElementException e) {
                 log.debug("User tried to add product to cart but the command was wrong");
-                System.out.println("unknown command");
+                System.out.println("adding item failed");
             }
         } else {
             System.out.println("unknown command");
