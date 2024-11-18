@@ -13,7 +13,12 @@ import java.util.List;
 public class Transaction {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    @Transient // mis suhe siin on?
+    @ManyToMany
+    @JoinTable(
+            name = "TRANSACTIONS_TO_SOLDITEMS",
+            joinColumns = @JoinColumn(name = "TRANSACTION_ID", referencedColumnName = "ID"),
+            inverseJoinColumns = @JoinColumn(name = "SOLDITEM_ID", referencedColumnName = "ID")
+    )
     private List<SoldItem> items;
     @Column(name = "DATE")
     private String date;

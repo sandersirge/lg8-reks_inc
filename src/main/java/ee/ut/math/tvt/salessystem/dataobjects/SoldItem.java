@@ -19,7 +19,7 @@ public class SoldItem {
     private Long id;
 
     @ManyToOne
-    @JoinTable(name = "STOCK_ITEM_ID") // foreach sold item there is one stock item, but two different sold items can have the same stock item
+    @JoinColumn(name = "STOCK_ITEM_ID") // foreach sold item there is one stock item, but two different sold items can have the same stock item
     private StockItem stockItem;
     @Column(name = "NAME")
     private String name;
