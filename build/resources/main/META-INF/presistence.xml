@@ -11,6 +11,7 @@ https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>ee.ut.math.tvt.salessystem.dataobjects.SoldItem</class>
         <class>ee.ut.math.tvt.salessystem.dataobjects.StockItem</class>
+        <class>ee.ut.math.tvt.salessystem.dataobjects.Transaction</class>
         <properties>
             <!-- Configure Hibernate to use the HSQL database running on
            the local machine -->

@@ -7,8 +7,10 @@ import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
+import org.mockito.InOrder;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class ShoppingCartTest {
     private ShoppingCart testCart;
@@ -25,16 +27,23 @@ public class ShoppingCartTest {
     }
     @Test
     public void testAddingItemBeginsAndCommitsTransaction () {
-        // TODO: check that methods beginTransaction and commitTransaction are both called exactly once and in that order
-        testSoldItem = new SoldItem(testExistingStockItem, 1);
+        // Check that methods beginTransaction and commitTransaction are both called exactly once and in that order
+        SalesSystemDAO mockDAO = mock(InMemorySalesSystemDAO.class);
+        testCart = new ShoppingCart(mockDAO);
+        StockItem testStockItem = mockDAO.findStockItem(1L);
+        testSoldItem = new SoldItem(testStockItem, 1);
+
         testCart.addItem(testSoldItem);
-        assertDoesNotThrow(() -> {
-            testCart.submitCurrentPurchase();
-        });
+
+        assertDoesNotThrow(() -> testCart.submitCurrentPurchase());
+
+        InOrder inOrder = inOrder(mockDAO);
+        inOrder.verify(mockDAO).beginTransaction();
+        inOrder.verify(mockDAO).commitTransaction();
     }
     @Test
     public void testAddingNewItem () {
-        // TODO: check that a new item is saved through the DAO
+        // Check that a new item is saved through the DAO
         int DAOamountBefore = testDAO.findStockItems().size();
         testDAO.saveNewItem(testNewStockItem);
         int DAOamountAfter = testDAO.findStockItems().size();
@@ -42,7 +51,7 @@ public class ShoppingCartTest {
     }
     @Test
     public void testAddingExistingItem () {
-        // TODO: check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
+        // Check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
         testDAO.saveNewItem(testNewStockItem);
         int amountBeforeDAO = testDAO.findStockItem(5L).getQuantity();
         testSoldItem = new SoldItem(testNewStockItem, 1);
@@ -55,7 +64,7 @@ public class ShoppingCartTest {
     }
     @Test
     public void testAddingItemWithNegativeQuantity () {
-        // TODO: check that adding an item with a negative quantity results in an exception
+        // Check that adding an item with a negative quantity results in an exception
         testSoldItem = new SoldItem(testExistingStockItem, -5);
         assertThrows(SalesSystemException.class, () -> {
             testCart.addItem(testSoldItem);
