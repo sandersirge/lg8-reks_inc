@@ -40,34 +40,75 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
 
     @Override
     public void saveStockItem(StockItem stockItem) {
-
+        try {
+            beginTransaction();
+            em.merge(stockItem);
+            commitTransaction();
+        }
+        catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                rollbackTransaction();
+            }
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void saveNewItem(StockItem newItem) {
-
+        try {
+            beginTransaction();
+            em.persist(newItem);
+            commitTransaction();
+        }
+        catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                rollbackTransaction();
+            }
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void removeStockItem(StockItem stockItem) {
-
+        try {
+            beginTransaction();
+            StockItem managedItem = em.merge(stockItem); // attaching the entity to the persistence context
+            em.remove(managedItem);
+            commitTransaction();
+        }
+        catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                rollbackTransaction();
+            }
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void saveSoldItem(SoldItem item) {
-
+        try {
+            beginTransaction();
+            em.persist(item);
+            commitTransaction();
+        }
+        catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                rollbackTransaction();
+            }
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void beginTransaction () {
-        em.getTransaction (). begin ();
+        em.getTransaction().begin ();
     }
     @Override
     public void rollbackTransaction () {
-        em.getTransaction (). rollback ();
+        em.getTransaction().rollback ();
     }
     @Override
     public void commitTransaction () {
-        em.getTransaction (). commit ();
+        em.getTransaction().commit ();
     }
 }
