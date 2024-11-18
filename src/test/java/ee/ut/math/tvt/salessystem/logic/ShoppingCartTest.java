@@ -30,8 +30,8 @@ public class ShoppingCartTest {
         // Check that methods beginTransaction and commitTransaction are both called exactly once and in that order
         SalesSystemDAO mockDAO = mock(InMemorySalesSystemDAO.class);
         testCart = new ShoppingCart(mockDAO);
-        StockItem testStockItem = mockDAO.findStockItem(1L);
-        testSoldItem = new SoldItem(testStockItem, 1);
+        when(mockDAO.findStockItem(1L)).thenReturn(testExistingStockItem);
+        testSoldItem = new SoldItem(testExistingStockItem, 1);
 
         testCart.addItem(testSoldItem);
 
