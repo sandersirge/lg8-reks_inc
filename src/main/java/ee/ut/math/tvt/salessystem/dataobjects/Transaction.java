@@ -1,20 +1,27 @@
 package ee.ut.math.tvt.salessystem.dataobjects;
 
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
+import jakarta.persistence.*;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Getter
+@Entity
+@Table(name = "TRANSACTION")
 public class Transaction {
-    @Getter
-    private final List<SoldItem> items;
-    @Getter
-    private final String date;
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+    @Transient // mis suhe siin on?
+    private List<SoldItem> items;
+    @Column(name = "DATE")
+    private String date;
 
-    private final String time;
-    @Getter
-    private final double totalCost;
+    @Column(name = "TIME")
+    private String time;
+    @Column(name = "TOTAL_COST")
+    private double totalCost;
 
 
     public Transaction(List<SoldItem> items) {
@@ -25,6 +32,10 @@ public class Transaction {
         this.date = ts[0];
         this.time = ts[1];
         this.totalCost = getTotal();
+    }
+
+    public Transaction() {
+
     }
 
     public double getTotal(){

@@ -1,23 +1,31 @@
 package ee.ut.math.tvt.salessystem.dataobjects;
 
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+
 import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Already bought StockItem. SoldItem duplicates name and price for preserving history.
  */
+@Setter
+@Getter
+@Entity
+@Table(name = "SOLD_ITEM")
 public class SoldItem {
 
-    @Getter
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinTable(name = "STOCK_ITEM_ID") // foreach sold item there is one stock item, but two different sold items can have the same stock item
     private StockItem stockItem;
-    @Getter
+    @Column(name = "NAME")
     private String name;
-    @Getter
+    @Column(name = "QUANTITY")
     private Integer quantity;
-    @Getter
+    @Column(name = "PRICE")
     private double price;
 
 
@@ -32,48 +40,8 @@ public class SoldItem {
         this.quantity = quantity;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
     public double getSum() {
         return price * ((double) quantity);
-    }
-
-    public StockItem getStockItem() {
-        return stockItem;
-    }
-
-    public void setStockItem(StockItem stockItem) {
-        this.stockItem = stockItem;
     }
 
     @Override

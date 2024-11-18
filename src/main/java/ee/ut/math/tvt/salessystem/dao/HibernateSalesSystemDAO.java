@@ -1,6 +1,8 @@
 package ee.ut.math.tvt.salessystem.dao;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
+import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -24,11 +26,15 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
 
     @Override
     public List<StockItem> findStockItems() {
-        return null;
+        return em.createQuery("from StockItem", StockItem.class).getResultList();
     }
 
     @Override
     public StockItem findStockItem(long id) {
+        List<StockItem> temporary = findStockItems();
+        for(StockItem si : temporary){
+            if(si.getId() == id) return si;
+        }
         return null;
     }
 
