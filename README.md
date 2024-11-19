@@ -26,7 +26,7 @@ Link to the debugger task: [Debugger](https://reks-inc.atlassian.net/wiki/spaces
 https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/homework-4
 
 ## Homework 5:
-<Links to the solution>
+https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/Homework-5
 
 ## Homework 6:
 <Links to the solution>
