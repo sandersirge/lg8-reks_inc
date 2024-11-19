@@ -110,7 +110,7 @@ public class PurchaseController implements Initializable {
     @FXML
     protected void submitPurchaseButtonClicked() {
         try {
-            log.debug("Contents of the current basket:\n" + shoppingCart.getAll());
+            log.info("Contents of the current basket:\n" + shoppingCart.getAll());
             shoppingCart.submitCurrentPurchase();
             disableInputs();
             purchaseTableView.refresh();
@@ -144,6 +144,7 @@ public class PurchaseController implements Initializable {
         if (stockItem != null) {
             nameField.setText(stockItem.getName());
             priceField.setText(String.valueOf(stockItem.getPrice()));
+            barCodeField.setText(String.valueOf(stockItem.getId()));
         } else {
             resetProductField();
         }

@@ -7,16 +7,21 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import static org.hibernate.query.sqm.tree.SqmNode.log;
 
 public class HibernateSalesSystemDAO implements SalesSystemDAO{
     private final EntityManagerFactory emf;
     private final EntityManager em;
     public HibernateSalesSystemDAO () {
+
         // if you get ConnectException / JDBCConnectionException then you
         // probably forgot to start the database before starting the application
         emf = Persistence.createEntityManagerFactory ("POS");
         em = emf.createEntityManager ();
+
     }
     // TODO implement missing methods
     public void close () {
@@ -26,16 +31,14 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
 
     @Override
     public List<StockItem> findStockItems() {
+
         return em.createQuery("from StockItem", StockItem.class).getResultList();
+
     }
 
     @Override
     public StockItem findStockItem(long id) {
-        List<StockItem> temporary = findStockItems();
-        for(StockItem si : temporary){
-            if(si.getId() == id) return si;
-        }
-        return null;
+        return em.find(StockItem.class, id);
     }
 
     @Override
@@ -101,14 +104,28 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
 
     @Override
     public void beginTransaction () {
-        em.getTransaction().begin ();
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        }else{
+            log.debug("Transaction is already active.");
+        }
     }
     @Override
     public void rollbackTransaction () {
-        em.getTransaction().rollback ();
+        if(em.getTransaction().isActive()) {
+            try {
+                em.getTransaction().rollback();
+            }catch(Exception e){
+                log.debug("Rollback Failed");
+            }
+        }
     }
     @Override
     public void commitTransaction () {
+        if(!em.getTransaction().isActive()){
+            em.getTransaction().begin();
+        }
         em.getTransaction().commit ();
     }
+
 }

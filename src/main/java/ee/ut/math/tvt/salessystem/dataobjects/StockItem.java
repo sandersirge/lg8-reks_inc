@@ -24,11 +24,20 @@ public class StockItem {
     @Column(name="QUANTITY")
     private int quantity;
 
+    @Version @Column(name= "VERSION")
+    private Integer version;
+
     public StockItem() {
     }
 
     public StockItem(Long id, String name, String desc, double price, int quantity) {
         this.id = id;
+        this.name = name;
+        this.description = desc;
+        this.price = price;
+        this.quantity = quantity;
+    }
+    public StockItem( String name, String desc, double price, int quantity) {
         this.name = name;
         this.description = desc;
         this.price = price;

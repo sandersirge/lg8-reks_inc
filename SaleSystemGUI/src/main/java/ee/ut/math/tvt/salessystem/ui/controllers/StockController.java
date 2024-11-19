@@ -53,14 +53,13 @@ public class StockController implements Initializable {
             if (!productCode.getText().trim().isEmpty()) { // Checks if the id field is empty or not
                 id = Long.parseLong(productCode.getText()); // Parse the text to a long object
             }
-            else { // Otherwise...
-                id = 0L; // Changes the id to 0L, so it wouldn't trigger the NumberFormatException when checking if the product exists
-            }
-            StockItem stockItem = dao.findStockItem(id);
+
+            StockItem stockItem = id == null ? null : dao.findStockItem(id);
             if (stockItem != null) {
                 int quantity = Integer.parseInt(productQuantity.getText());
                 if (quantity < 1) throw new NumberFormatException();
                 stockItem.setQuantity(stockItem.getQuantity() + quantity);
+                dao.saveStockItem(stockItem);
                 log.debug("New quantity for item ID " + stockItem.getId() + ": " + stockItem.getQuantity());
             }
             else {
@@ -69,12 +68,11 @@ public class StockController implements Initializable {
                 int quantity = Integer.parseInt(productQuantity.getText());
                 if (quantity < 1 || price < 0) throw new NumberFormatException();
 
-                stockItem = new StockItem(id, name, "description", price, quantity);
+                stockItem = new StockItem(name, "description", price, quantity);
                 log.debug("Added new item" + stockItem);
                 dao.saveStockItem(stockItem);
             }
             clearInputFields();
-            refreshStockItems();
         } catch (NumberFormatException e) {
             error("Wrong quantity or price", "Invalid input for price or quantity. Please enter valid numbers.");
             log.debug("Invalid input for price or quantity. Please enter valid numbers.");

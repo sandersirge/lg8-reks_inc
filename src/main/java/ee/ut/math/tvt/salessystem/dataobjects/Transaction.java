@@ -27,6 +27,8 @@ public class Transaction {
     private String time;
     @Column(name = "TOTAL_COST")
     private double totalCost;
+    @Version @Column(name = "Version")
+    private Integer version;
 
 
     public Transaction(List<SoldItem> items) {

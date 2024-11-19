@@ -27,13 +27,13 @@ public class SoldItem {
     private Integer quantity;
     @Column(name = "PRICE")
     private double price;
-
+    @Version @Column(name= "VERSION")
+    private Integer version;
 
     public SoldItem() {
     }
 
     public SoldItem(StockItem stockItem, int quantity) {
-        this.id = stockItem.getId();
         this.stockItem = stockItem;
         this.name = stockItem.getName();
         this.price = stockItem.getPrice();
