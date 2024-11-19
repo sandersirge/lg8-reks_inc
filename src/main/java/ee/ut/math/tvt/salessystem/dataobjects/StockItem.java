@@ -14,6 +14,7 @@ import lombok.Setter;
 public class StockItem {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID", updatable = false, nullable = false)
     private Long id;
     @Column(name = "NAME")
     private String name;

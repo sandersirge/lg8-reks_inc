@@ -108,7 +108,7 @@ public class ConsoleUI {
                     int quantity = Integer.parseInt(reader.readLine());
 
                     if (quantity > 0) {
-                        stockItem = new StockItem(id, name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
+                        stockItem = new StockItem(name, description, price, quantity); // Uses users input for ID. If ID isn't used for current products, the new product will be added using the next available ID
                         dao.saveStockItem(stockItem);
                         System.out.println("Product added successfully with ID " + stockItem.getId());
                         log.debug("addItem() is used and user wants to add new product with correct data");
