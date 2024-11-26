@@ -27,19 +27,7 @@ public class ShoppingCartTest {
     }
     @Test
     public void testAddingItemBeginsAndCommitsTransaction () {
-        // Check that methods beginTransaction and commitTransaction are both called exactly once and in that order
-        SalesSystemDAO mockDAO = mock(InMemorySalesSystemDAO.class);
-        testCart = new ShoppingCart(mockDAO);
-        when(mockDAO.findStockItem(1L)).thenReturn(testExistingStockItem);
-        testSoldItem = new SoldItem(testExistingStockItem, 1);
 
-        testCart.addItem(testSoldItem);
-
-        assertDoesNotThrow(() -> testCart.submitCurrentPurchase());
-
-        InOrder inOrder = inOrder(mockDAO);
-        inOrder.verify(mockDAO).beginTransaction();
-        inOrder.verify(mockDAO).commitTransaction();
     }
     @Test
     public void testAddingNewItem () {
@@ -69,5 +57,46 @@ public class ShoppingCartTest {
         assertThrows(SalesSystemException.class, () -> {
             testCart.addItem(testSoldItem);
         });
+    }
+    @Test
+    public void testAddingItemWithQuantitySumTooLarge() {
+        // TODO: check that an exception is thrown if the sum of the quantity of the added item and the quantity already in the shopping cart is larger than the quantity in the warehouse
+
+    }
+    @Test
+    public void testSubmittingCurrentPurchaseDecreasesStockItemQuantity() {
+        // TODO: check that submitting the current purchase decreases the quantity of all StockItems
+    }
+    @Test
+    public void testSubmittingCurrentPurchaseBeginsAndCommitsTransaction () {
+        // Check that methods beginTransaction and commitTransaction are both called exactly once and in that order
+        SalesSystemDAO mockDAO = mock(InMemorySalesSystemDAO.class);
+        testCart = new ShoppingCart(mockDAO);
+        when(mockDAO.findStockItem(1L)).thenReturn(testExistingStockItem);
+        testSoldItem = new SoldItem(testExistingStockItem, 1);
+
+        testCart.addItem(testSoldItem);
+
+        assertDoesNotThrow(() -> testCart.submitCurrentPurchase());
+
+        InOrder inOrder = inOrder(mockDAO);
+        inOrder.verify(mockDAO).beginTransaction();
+        inOrder.verify(mockDAO).commitTransaction();
+    }
+    @Test
+    public void testSubmittingCurrentOrderCreatesHistoryItem() {
+        // TODO: check that a new HistoryItem is saved and that it contains the correct SoldItems
+    }
+    @Test
+    public void testSubmittingCurrentOrderSavesCorrectTime() {
+        // TODO: check that the timestamp on the created HistoryItem is set correctly (for example has only a small difference to the current time)
+    }
+    @Test
+    public void testCancellingOrder() {
+        // TODO: check that canceling an order (with some items) and then submitting a new order (with some different items) only saves the items from the new order (with canceled items are discarded)
+    }
+    @Test
+    public void testCancellingOrderQuanititesUnchanged() {
+        // TODO: check that after canceling an order the quantities of the related StockItems are not changed
     }
 }
