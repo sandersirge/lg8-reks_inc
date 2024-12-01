@@ -3,8 +3,10 @@ package ee.ut.math.tvt.salessystem.dao;
 import ee.ut.math.tvt.salessystem.SalesSystemException;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
+import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
 import lombok.Getter;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +17,8 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
     private final List<StockItem> stockItemList;
     @Getter
     private final List<SoldItem> soldItemList;
+    @Getter
+    private final List<Transaction> transactions = new ArrayList<>();
     private Long lastId;
 
 
@@ -49,6 +53,10 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
     }
 
     @Override
+    public <T> void saveEntity(T entity) {
+        return;
+    }
+
     public void saveSoldItem(SoldItem item) {
         soldItemList.add(item);
     }
@@ -95,4 +103,21 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
         if (commitCalled) throw new SalesSystemException("Transaction has already been commited!");
         commitCalled = true;
     }
+
+
+    @Override
+    public List<Transaction> get10LastTransactions(){
+        return transactions.subList(Math.max(transactions.size()-10,0),transactions.size());
+    }
+    @Override
+    public List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate){
+        List<Transaction> betweenDates = new ArrayList<>();
+        for (Transaction transaction : transactions) {
+            if(!transaction.getDate().isBefore(startDate) && transaction.getDate().isBefore(endDate.plusDays(1))){
+                betweenDates.add(transaction);
+            }
+        }
+        return betweenDates;
+    }
+
 }

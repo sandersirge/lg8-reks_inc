@@ -38,7 +38,7 @@ public class ConsoleUI {
         this.dao = dao;
         cart = new ShoppingCart(dao);
         this.warehouseService = new WarehouseService(dao);
-        this.historyService = new HistoryService(cart);
+        this.historyService = new HistoryService(cart, dao);
     }
 
     public static void main(String[] args) throws Exception {
@@ -173,7 +173,14 @@ public class ConsoleUI {
             showCart();
         }else if (c[0].equals("p")){
             log.debug("cart.submitCurrentPurchase() is called");
-            cart.submitCurrentPurchase();
+            try{
+                cart.submitCurrentPurchase();
+            }catch (SalesSystemException e){
+                log.debug("Shopping cart has nothing in it, cancelling purchase");
+                cart.cancelCurrentPurchase();
+                System.out.println();
+            }
+
         }else if (c[0].equals("r")) {
             log.debug("cart.cancelCurrentPurchase() is called");
             cart.cancelCurrentPurchase();
@@ -213,7 +220,10 @@ public class ConsoleUI {
                 }
             } catch (SalesSystemException | NoSuchElementException e) {
                 log.debug("User tried to add product to cart but the command was wrong");
-                System.out.println("adding item failed");
+                System.out.println(e.getMessage());
+            } catch (NumberFormatException e){
+                log.debug("User gave wrong quantity");
+                System.out.println("Use numbers for index and quantity field");
             }
         } else {
             System.out.println("unknown command");

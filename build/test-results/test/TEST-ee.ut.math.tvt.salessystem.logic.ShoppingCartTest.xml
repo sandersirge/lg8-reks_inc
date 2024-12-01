@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-11-18T20:31:38" hostname="DESKTOP-RH6IF90" time="2.045">
+<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2024-12-01T20:47:42" hostname="DESKTOP-ATN7MDH" time="1.284">
   <properties/>
-  <testcase name="testAddingItemBeginsAndCommitsTransaction()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="2.045"/>
+  <testcase name="testCancellingOrderQuanititesUnchanged()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.592"/>
+  <testcase name="testSubmittingCurrentOrderSavesCorrectTime()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.002"/>
+  <testcase name="testAddingExistingItem()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.005"/>
+  <testcase name="testAddingItemWithQuantitySumTooLarge()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.002"/>
+  <testcase name="testSubmittingCurrentOrderCreatesHistoryItem()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.002"/>
+  <testcase name="testCancellingOrder()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.002"/>
+  <testcase name="testAddingItemBeginsAndCommitsTransaction()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.002"/>
+  <testcase name="testSubmittingCurrentPurchaseDecreasesStockItemQuantity()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.001"/>
+  <testcase name="testSubmittingCurrentPurchaseBeginsAndCommitsTransaction()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.656"/>
+  <testcase name="testAddingItemWithNegativeQuantity()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.003"/>
+  <testcase name="testAddingNewItem()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

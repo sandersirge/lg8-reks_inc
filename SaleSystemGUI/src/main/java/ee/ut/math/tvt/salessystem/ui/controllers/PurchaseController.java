@@ -19,6 +19,8 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.net.URL;
+import java.sql.SQLOutput;
+import java.util.Deque;
 import java.util.ResourceBundle;
 
 /**
@@ -115,8 +117,11 @@ public class PurchaseController implements Initializable {
             disableInputs();
             purchaseTableView.refresh();
         } catch (SalesSystemException e) {
+            error("error", e.getMessage());
             log.debug("submitPurchaseButtonClicked() wasn't able to submit purchase");
+            cancelPurchaseButtonClicked();
         }
+
     }
 
     // switch UI to the state that allows to proceed with the purchase
@@ -176,18 +181,11 @@ public class PurchaseController implements Initializable {
             } catch (NumberFormatException e) {
                 error("Error", "Quantity has to be an integral number! Setting quantity to 1.");
                 quantity = 1;
+            }try {
+                shoppingCart.addItem(new SoldItem(stockItem, quantity));
+            } catch (SalesSystemException e){
+                error("Error", e.getMessage());
             }
-            if (quantity < 1) {
-                error("Error", "Quantity has to be a positive number!");
-            }
-            for (SoldItem item : shoppingCart.getItems()) {
-
-                if (stockItem.getQuantity() < quantity + item.getQuantity()) {
-                    error("Error", "You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
-                }
-            }
-            shoppingCart.addItem(new SoldItem(stockItem, quantity));
-
             purchaseTableView.refresh();
         }
     }
