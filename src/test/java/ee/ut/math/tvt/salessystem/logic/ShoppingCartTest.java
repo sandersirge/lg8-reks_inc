@@ -1,6 +1,7 @@
 package ee.ut.math.tvt.salessystem.logic;
 
 import ee.ut.math.tvt.salessystem.SalesSystemException;
+import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
@@ -16,46 +17,44 @@ public class ShoppingCartTest {
     private ShoppingCart testCart;
     private SoldItem testSoldItem;
     private StockItem testExistingStockItem;
-    private StockItem testNewStockItem;
     private SalesSystemDAO testDAO;
 
     @BeforeEach
     public void setUp() {
         testDAO = new InMemorySalesSystemDAO();
         testCart = new ShoppingCart(testDAO);
-        testExistingStockItem = new StockItem(1L, "Lays chips", "Potato chips", 11.0, 5);
-        testNewStockItem = new StockItem(5L, "Estrella chips", "Potato chips", 11.0, 5);
+        testExistingStockItem = testDAO.findStockItem(1L);
+        testSoldItem = new SoldItem(testExistingStockItem, 1);
     }
 
 
 
     @Test
     public void testAddingNewItem () {
-        // TODO: Check that a new item is saved through the DAO
-        int DAOamountBefore = testDAO.findStockItems().size();
-        testDAO.saveNewItem(testNewStockItem);
-        int DAOamountAfter = testDAO.findStockItems().size();
-        assertEquals(DAOamountBefore + 1, DAOamountAfter);
+        // TODO: check that the new item is added to the shopping cart
+        int CartAmountBefore = testCart.getAll().size();
+        testCart.addItem(testSoldItem);
+        int CartAmountAfter = testCart.getAll().size();
+
+        assertEquals(CartAmountBefore + 1, CartAmountAfter);
     }
 
     @Test
     public void testAddingExistingItem () {
-        // TODO: Check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
-        testDAO.saveNewItem(testNewStockItem);
-        int amountBeforeDAO = testDAO.findStockItem(5L).getQuantity();
-        testSoldItem = new SoldItem(testNewStockItem, 1);
+        // TODO: check that adding an existing item increases the quantity
         testCart.addItem(testSoldItem);
-        int amountAfterDAO = testDAO.findStockItem(1L).getQuantity();
-        int amountBeforeCart = testCart.getAll().size();
+        int CartAmountBefore = testCart.getAll().size();
         testCart.addItem(testSoldItem);
-        int amountAfterCart = testCart.getAll().size();
-        assertEquals(amountBeforeDAO - amountBeforeCart, amountAfterDAO - amountAfterCart);
+        int CartAmountAfter = testCart.getAll().size();
+
+        assertEquals(CartAmountBefore, CartAmountAfter);
     }
 
     @Test
     public void testAddingItemWithNegativeQuantity () {
         // Check that adding an item with a negative quantity results in an exception
         testSoldItem = new SoldItem(testExistingStockItem, -5);
+
         assertThrows(SalesSystemException.class, () -> {
             testCart.addItem(testSoldItem);
         });
@@ -65,6 +64,7 @@ public class ShoppingCartTest {
     public void testAddingItemWithQuantityTooLarge() {
         // TODO: check that an exception is thrown if the quantity of the added item is larger than the quantity in the warehouse
         testSoldItem = new SoldItem(testExistingStockItem, 6);
+
         assertThrows(SalesSystemException.class, () -> {
             testCart.addItem(testSoldItem);
         });
@@ -73,9 +73,10 @@ public class ShoppingCartTest {
     @Test
     public void testAddingItemWithQuantitySumTooLarge() {
         // TODO: check that an exception is thrown if the sum of the quantity of the added item and the quantity already in the shopping cart is larger than the quantity in the warehouse
-        testSoldItem = new SoldItem(testExistingStockItem, 1);
+
         testCart.addItem(testSoldItem);
         testSoldItem = new SoldItem(testExistingStockItem, 5);
+
         assertThrows(SalesSystemException.class, () -> {
             testCart.addItem(testSoldItem);
         });
@@ -86,6 +87,22 @@ public class ShoppingCartTest {
     @Test
     public void testSubmittingCurrentPurchaseDecreasesStockItemQuantity() {
         // TODO: check that submitting the current purchase decreases the quantity of all StockItems
+
+        int testQuantity = 1;
+        StockItem testExistingStockItem2 = testDAO.findStockItem(2L);
+        testSoldItem = new SoldItem(testExistingStockItem, testQuantity);
+        SoldItem testSoldItem2 = new SoldItem(testExistingStockItem2, testQuantity);
+
+        testCart.addItem(testSoldItem);
+        testCart.addItem(testSoldItem2);
+        int beforeStockItemQuantity1 = testExistingStockItem.getQuantity();
+        int beforeStockItemQuantity2 = testExistingStockItem2.getQuantity();
+        testCart.submitCurrentPurchase();
+        int afterStockItemQuantity1 = testExistingStockItem.getQuantity();
+        int afterStockItemQuantity2 = testExistingStockItem2.getQuantity();
+
+        assertEquals(beforeStockItemQuantity1 - testQuantity, afterStockItemQuantity1);
+        assertEquals(beforeStockItemQuantity2 - testQuantity, afterStockItemQuantity2);
     }
     @Test
     public void testSubmittingCurrentPurchaseBeginsAndCommitsTransaction () {
@@ -93,7 +110,6 @@ public class ShoppingCartTest {
         SalesSystemDAO mockDAO = mock(InMemorySalesSystemDAO.class);
         testCart = new ShoppingCart(mockDAO);
         when(mockDAO.findStockItem(1L)).thenReturn(testExistingStockItem);
-        testSoldItem = new SoldItem(testExistingStockItem, 1);
 
         testCart.addItem(testSoldItem);
 
@@ -106,17 +122,47 @@ public class ShoppingCartTest {
     @Test
     public void testSubmittingCurrentOrderCreatesHistoryItem() {
         // TODO: check that a new HistoryItem is saved and that it contains the correct SoldItems
+        int transactionsSizeBefore = testDAO.getTransactions().size();
+        testSoldItem = new SoldItem(testExistingStockItem, 1);
+
+        testCart.addItem(testSoldItem);
+        testCart.submitCurrentPurchase();
+        int transactionsSizeAfter = testDAO.getTransactions().size();
+
+        assertEquals(transactionsSizeBefore + 1, transactionsSizeAfter);
     }
     @Test
     public void testSubmittingCurrentOrderSavesCorrectTime() {
         // TODO: check that the timestamp on the created HistoryItem is set correctly (for example has only a small difference to the current time)
+
     }
     @Test
     public void testCancellingOrder() {
         // TODO: check that canceling an order (with some items) and then submitting a new order (with some different items) only saves the items from the new order (with canceled items are discarded)
+        StockItem testExistingStockItem2 = testDAO.findStockItem(2L);
+        SoldItem testSoldItem2 = new SoldItem(testExistingStockItem2, 1);
+        testCart.addItem(testSoldItem);
+        testCart.cancelCurrentPurchase();
+
+        testCart.addItem(testSoldItem2);
+        testCart.submitCurrentPurchase();
+
+        int transactionsSizeAfter = testDAO.getTransactions().size();
+        assertEquals(1, transactionsSizeAfter);
+
+        Transaction transaction = testDAO.getTransactions().get(0);
+        assertEquals(1, transaction.getItems().size());
+        assertEquals(testSoldItem2, transaction.getItems().get(0));
     }
     @Test
     public void testCancellingOrderQuanititesUnchanged() {
         // TODO: check that after canceling an order the quantities of the related StockItems are not changed
+        int amountTestExistingStockItemBefore = testDAO.findStockItem(1L).getQuantity();
+
+        testCart.addItem(testSoldItem);
+        testCart.cancelCurrentPurchase();
+        int amountTestExistingStockItemAfter = testDAO.findStockItem(1L).getQuantity();
+
+        assertEquals(amountTestExistingStockItemBefore, amountTestExistingStockItemAfter);
     }
 }
