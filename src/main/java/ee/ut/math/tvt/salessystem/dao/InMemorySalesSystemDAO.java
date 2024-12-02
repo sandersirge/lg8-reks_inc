@@ -54,7 +54,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     @Override
     public <T> void saveEntity(T entity) {
-        return;
+        if(entity.getClass() == Transaction.class) transactions.add((Transaction) entity);
     }
 
     public void saveSoldItem(SoldItem item) {
@@ -102,6 +102,11 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
         if (!beginCalled) throw new SalesSystemException("Transaction has not begun! Cannot commit anything!");
         if (commitCalled) throw new SalesSystemException("Transaction has already been commited!");
         commitCalled = true;
+    }
+
+    @Override
+    public List<Transaction> getAllTransactions() {
+        return transactions;
     }
 
 

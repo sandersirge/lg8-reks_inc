@@ -30,7 +30,6 @@ public class ShoppingCart {
 
     public void addItemToShoppingCart(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
-        log.info("Olen siin");
         if (item.getQuantity()<=stockItem.getQuantity()) {
             if (item.getQuantity() < 0) {
                 throw new SalesSystemException("Quantity cannot be negative!");

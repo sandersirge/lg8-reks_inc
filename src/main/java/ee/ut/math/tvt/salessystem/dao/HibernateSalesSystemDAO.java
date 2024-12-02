@@ -135,7 +135,7 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
 
     }
     @Override
-    public List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate){
+    public List<Transaction> getBetweenDates(LocalDate startDate , LocalDate endDate){
         if(startDate == null && endDate == null) return getAllTransactions();
         else if(startDate == null) {
             return em.createQuery("from Transaction t where  t.date <= :endDate",Transaction.class)

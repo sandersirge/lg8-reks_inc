@@ -51,5 +51,4 @@ public interface SalesSystemDAO {
     List<Transaction> get10LastTransactions();
     List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate);
 
-
 }

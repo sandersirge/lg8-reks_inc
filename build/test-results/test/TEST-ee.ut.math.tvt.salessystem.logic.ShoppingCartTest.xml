@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-02T19:10:51" hostname="DESKTOP-RH6IF90" time="0.4">
+<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2024-12-02T20:50:18" hostname="DESKTOP-ATN7MDH" time="0.959">
   <properties/>
-  <testcase name="testAddingItemWithQuantitySumTooLarge()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.4"/>
-  <system-out><![CDATA[21:10:51.921 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
-21:10:51.927 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+  <testcase name="testCancellingOrderQuanititesUnchanged()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.436"/>
+  <testcase name="testSubmittingCurrentOrderSavesCorrectTime()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.001"/>
+  <testcase name="testAddingExistingItem()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.009"/>
+  <testcase name="testAddingItemWithQuantitySumTooLarge()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.004"/>
+  <testcase name="testSubmittingCurrentOrderCreatesHistoryItem()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.001"/>
+  <testcase name="testCancellingOrder()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.001"/>
+  <testcase name="testAddingItemWithQuantityTooLarge()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.002"/>
+  <testcase name="testSubmittingCurrentPurchaseDecreasesStockItemQuantity()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.001"/>
+  <testcase name="testSubmittingCurrentPurchaseBeginsAndCommitsTransaction()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.485"/>
+  <testcase name="testAddingItemWithNegativeQuantity()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.005"/>
+  <testcase name="testAddingNewItem()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.0"/>
+  <system-out><![CDATA[22:50:19.379 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+22:50:19.382 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+22:50:19.388 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+22:50:19.389 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+22:50:19.401 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+22:50:19.875 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+22:50:19.895 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
