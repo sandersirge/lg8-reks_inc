@@ -54,6 +54,7 @@ public class Transaction {
     public void showTransaction(){
         System.out.println("Date: " + date + " Time: " + time + " Total: " + totalCost);
     }
+
     public void showTransactionInfo(){
         double sum = 0;
         System.out.println("-------------------------");

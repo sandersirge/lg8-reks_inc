@@ -19,8 +19,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.net.URL;
-import java.sql.SQLOutput;
-import java.util.Deque;
 import java.util.ResourceBundle;
 
 /**
@@ -64,7 +62,7 @@ public class PurchaseController implements Initializable {
         log.info("PurchaseController is initialized");
         cancelPurchase.setDisable(true);
         submitPurchase.setDisable(true);
-        purchaseTableView.setItems(FXCollections.observableList(shoppingCart.getAll()));
+        purchaseTableView.setItems(FXCollections.observableList(shoppingCart.getAllItemsInCart()));
         disableProductField(true);
 
         this.barCodeField.focusedProperty().addListener(new ChangeListener<Boolean>() {
@@ -112,7 +110,7 @@ public class PurchaseController implements Initializable {
     @FXML
     protected void submitPurchaseButtonClicked() {
         try {
-            log.info("Contents of the current basket:\n" + shoppingCart.getAll());
+            log.info("Contents of the current basket:\n" + shoppingCart.getAllItemsInCart());
             shoppingCart.submitCurrentPurchase();
             disableInputs();
             purchaseTableView.refresh();
@@ -182,7 +180,7 @@ public class PurchaseController implements Initializable {
                 error("Error", "Quantity has to be an integral number! Setting quantity to 1.");
                 quantity = 1;
             }try {
-                shoppingCart.addItem(new SoldItem(stockItem, quantity));
+                shoppingCart.addItemToShoppingCart(new SoldItem(stockItem, quantity));
             } catch (SalesSystemException e){
                 error("Error", e.getMessage());
             }

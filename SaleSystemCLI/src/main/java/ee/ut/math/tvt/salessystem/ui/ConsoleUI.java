@@ -30,7 +30,6 @@ public class ConsoleUI {
     private final WarehouseService warehouseService;
     private final HistoryService historyService;
 
-    private StockItem stockItem;
     private ResourceBundle bundle;
 
 
@@ -45,18 +44,14 @@ public class ConsoleUI {
         SalesSystemDAO dao = new HibernateSalesSystemDAO();
         ConsoleUI console = new ConsoleUI(dao);
         console.run();
-
     }
 
-    /**
-     * Run the sales system CLI with adding products :).
-     */
     public void run() throws IOException {
         System.out.println("===========================");
         System.out.println("=       Sales System      =");
         System.out.println("===========================");
         log.info("CLI is running");
-        printUsage();
+        printHelp();
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         while (true) {
             System.out.print("> ");
@@ -66,7 +61,7 @@ public class ConsoleUI {
         }
     }
 
-    private void addItem() {
+    private void addItemToWarehouse() {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         try {
             System.out.println("Do you want to add an existing product? Type 'yes' if so.");
@@ -79,10 +74,10 @@ public class ConsoleUI {
                 System.out.print("Enter quantity: ");
                 int quantity = Integer.parseInt(reader.readLine());
 
-                warehouseService.addExistingItem(id, quantity);
+                warehouseService.addExistingItemToWarehouse(id, quantity);
                 System.out.println("Existing product updated successfully.");
-
-            } else {
+            }
+            else {
                 log.debug("User wants to add a new product.");
                 System.out.print("Enter product name: ");
                 String name = reader.readLine();
@@ -93,7 +88,7 @@ public class ConsoleUI {
                 System.out.print("Enter product quantity: ");
                 int quantity = Integer.parseInt(reader.readLine());
 
-                warehouseService.addNewItem(name, description, price, quantity); // Kutsume teenust
+                warehouseService.addNewItemToWarehouse(name, description, price, quantity); // Kutsume teenust
                 System.out.println("New product added successfully.");
             }
         } catch (IOException e) {
@@ -118,21 +113,21 @@ public class ConsoleUI {
         System.out.println("-------------------------");
     }
 
-    private void showCart() {
+    private void showShoppingCart() {
         double sum = 0;
         System.out.println("-------------------------");
-        for (SoldItem si : cart.getAll()) {
+        for (SoldItem si : cart.getAllItemsInCart()) {
             sum += si.getSum();
             System.out.println(si.getName() + " " + si.getPrice() + "Euro (" + si.getQuantity() + " items) Sum: " + si.getSum() + "Euro");
         }
-        if (cart.getAll().size() == 0) {
+        if (cart.getAllItemsInCart().isEmpty()) {
             System.out.println("\tNothing");
         }
         System.out.println("Total price: " + sum + "€");
         System.out.println("-------------------------");
     }
 
-    private void printUsage() {
+    private void printHelp() {
         System.out.println("-------------------------");
         System.out.println("Usage:");
         System.out.println("h\t\tShow this help");
@@ -146,8 +141,8 @@ public class ConsoleUI {
         System.out.println("his all/10/dates\t\tShow history");
         System.out.println("-------------------------");
     }
-    private void showTeam() {
 
+    private void showTeam() {
         bundle = ResourceBundle.getBundle("application");
         System.out.println("Team name: " + bundle.getString("team.name"));
         System.out.println("Team leader: " +bundle.getString("team.leader"));
@@ -160,8 +155,8 @@ public class ConsoleUI {
         String[] c = command.split(" ");
 
         if (c[0].equals("h")) {
-            log.debug("printUsage() is called");
-            printUsage();
+            log.debug("printHelp() is called");
+            printHelp();
         } else if (c[0].equals("q")) {
             log.debug("Application is closing");
             System.exit(0);
@@ -169,8 +164,8 @@ public class ConsoleUI {
             log.debug("showStock() is called");
             showStock();
         }else if (c[0].equals("c")) {
-            log.debug("showCart is called");
-            showCart();
+            log.debug("showShoppingCart is called");
+            showShoppingCart();
         }else if (c[0].equals("p")){
             log.debug("cart.submitCurrentPurchase() is called");
             try{
@@ -180,21 +175,20 @@ public class ConsoleUI {
                 cart.cancelCurrentPurchase();
                 System.out.println();
             }
-
         }else if (c[0].equals("r")) {
             log.debug("cart.cancelCurrentPurchase() is called");
             cart.cancelCurrentPurchase();
         }else if (c[0].equals("add")) {
-            log.debug("addItem() is called");
-            addItem();
+            log.debug("addItemToWarehouse() is called");
+            addItemToWarehouse();
         } else if (c[0].equals("t")) {
             log.debug("showTeam() is called");
             showTeam();
         } else if (c[0].equals("his") && c.length == 2) {
             try {
                 if (c[1].equals("all")) {
-                    log.debug("showHistory() is called (shows all the history)");
-                    historyService.showHistory();
+                    log.debug("showHistoryAll() is called (shows all the history)");
+                    historyService.showHistoryAll();
                 } else if (c[1].equals("10")) {
                     log.debug("showHistoryLast10() is called");
                     historyService.showHistoryLast10();
@@ -202,7 +196,6 @@ public class ConsoleUI {
                     log.debug("showHistoryDates() is called");
                     historyService.showHistoryDates();
                 }
-
             }catch (SalesSystemException | NoSuchElementException e) {
                 log.debug("Command wasn't found");
             }
@@ -213,7 +206,7 @@ public class ConsoleUI {
                 int amount = Integer.parseInt(c[2]);
                 StockItem item = dao.findStockItem(idx);
                 if (item != null) {
-                    cart.addItem(new SoldItem(item, amount));
+                    cart.addItemToShoppingCart(new SoldItem(item, amount));
                 } else {
                     log.debug("user tried to add product with unknown id");
                     System.out.println("no stock item with id " + idx);

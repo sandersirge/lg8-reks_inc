@@ -1,9 +1,7 @@
 package ee.ut.math.tvt.salessystem.ui.controllers;
 
-import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
-import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
 import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -92,10 +90,10 @@ public class HistoryController implements Initializable {
     }
     }
 
-    public void AllButtonClicked(){
-        log.debug("AllButtonClicked() is called");
+    public void showAllButtonClicked(){
+        log.debug("showAllButtonClicked() is called");
         if(purchaseHistory != null){
-        purchaseHistory.setItems(FXCollections.observableList(dao.getTransactions()));
+        purchaseHistory.setItems(FXCollections.observableList(dao.getAllTransactions()));
     }
     }
 }

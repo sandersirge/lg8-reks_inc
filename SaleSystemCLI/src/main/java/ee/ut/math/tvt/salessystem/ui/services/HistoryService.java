@@ -1,6 +1,5 @@
 package ee.ut.math.tvt.salessystem.ui.services;
 
-import ee.ut.math.tvt.salessystem.dao.HibernateSalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
@@ -22,9 +21,9 @@ public class HistoryService {
         this.cart = cart;
         this.dao = dao;
     }
-    public void showHistory(){
+    public void showHistoryAll(){
         System.out.println("=== Transaction History ===");
-        List<Transaction> history = dao.getTransactions();
+        List<Transaction> history = dao.getAllTransactions();
         if (history.isEmpty()) {
             System.out.println("No transactions found.");
         } else {
@@ -48,7 +47,7 @@ public class HistoryService {
         }
     }
     public void showHistoryDates(){
-        List<Transaction> history = dao.getTransactions();
+        List<Transaction> history = dao.getAllTransactions();
 
         if (history.isEmpty()) {
             System.out.println("=== Transaction History ===");
@@ -69,9 +68,9 @@ public class HistoryService {
             if(!IsInMemory){
                 history = dao.getBetweenDates(start,end);
                 for (Transaction transaction : history){
-                    if (history.isEmpty()){
+                    if (history.isEmpty())
                         System.out.println("No transactions in this period");
-                    }else {
+                    else {
                         transaction.showTransaction();
                         System.out.print(" ");
                         transaction.showTransactionInfo();
@@ -82,7 +81,6 @@ public class HistoryService {
             }
             if (start == null && end == null){
                 System.out.println("No dates selected");
-                return;
             } else if (start == null) {
                 for (Transaction transaction : history){
                     LocalDate transDate = transaction.getDate();
@@ -91,9 +89,7 @@ public class HistoryService {
                         transaction.showTransactionInfo();
                         found = true;
                     }
-                    if (!found){
-                        System.out.println("No transactions in this period");
-                    }
+                    if (!found) System.out.println("No transactions in this period");
                     System.out.println("===========================");
                 }
             } else if (end == null) {
@@ -104,9 +100,8 @@ public class HistoryService {
                         transaction.showTransactionInfo();
                         found = true;
                     }
-                    if (!found){
-                        System.out.println("No transactions in this period");
-                    }
+                    if (!found) System.out.println("No transactions in this period");
+
                     System.out.println("===========================");
                 }
             } else {
@@ -117,14 +112,11 @@ public class HistoryService {
                         transaction.showTransactionInfo();
                         found = true;
                     }
-                    if (!found) {
-                        System.out.println("No transactions in this period");
-                    }
+                    if (!found) System.out.println("No transactions in this period");
                     System.out.println("===========================");
                 }
             }
         }catch (IOException | DateTimeException e) {
-            //log.error("Error while selecting dates: " + e.getMessage(), e);
             System.out.println("Failed to select date. Please check the input and try again.");
         }
 
@@ -138,7 +130,6 @@ public class HistoryService {
         try{
             return LocalDate.parse(dateString, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
         }catch (DateTimeException e){
-            //log.error("Invalid date format.");
             return null;
         }
     }

@@ -62,7 +62,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
     }
 
     @Override
-    public void saveNewItem(StockItem newItem) {
+    public void saveNewStockItem(StockItem newItem) {
         if (newItem.getId() == 0L) { // If the ID wasn't an input by an user
             // Generate a new ID automatically
             lastId++;
@@ -70,7 +70,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
         }
         stockItemList.add(newItem);
     }
-    public void saveStockItem(StockItem stockItem) {
+    public void saveExistingStockItem(StockItem stockItem) {
         // Check if the stock item already exists
         StockItem existingItem = findStockItem(stockItem.getId());
         if (existingItem != null) {
@@ -80,7 +80,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
             existingItem.setPrice(stockItem.getPrice());
             existingItem.setQuantity(stockItem.getQuantity());
         } else {
-            saveNewItem(stockItem);
+            saveNewStockItem(stockItem);
         }
     }
 

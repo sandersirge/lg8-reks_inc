@@ -11,8 +11,7 @@ public class WarehouseService {
         this.dao = dao;
     }
 
-
-    public void addExistingItem(Long id, int quantity) {
+    public void addExistingItemToWarehouse(Long id, int quantity) {
         StockItem stockItem = dao.findStockItem(id);
         if (stockItem == null) {
             throw new IllegalArgumentException("Item with ID " + id + " does not exist.");
@@ -20,11 +19,12 @@ public class WarehouseService {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive.");
         }
+
         stockItem.setQuantity(stockItem.getQuantity() + quantity);
-        dao.saveStockItem(stockItem);
+        dao.saveExistingStockItem(stockItem);
     }
 
-    public void addNewItem(String name, String description, double price, int quantity) {
+    public void addNewItemToWarehouse(String name, String description, double price, int quantity) {
         if (price <= 0) {
             throw new IllegalArgumentException("Price must be positive.");
         }
@@ -33,7 +33,7 @@ public class WarehouseService {
         }
 
         StockItem newItem = new StockItem(name, description, price, quantity);
-        dao.saveStockItem(newItem);
+        dao.saveExistingStockItem(newItem);
     }
 }
 

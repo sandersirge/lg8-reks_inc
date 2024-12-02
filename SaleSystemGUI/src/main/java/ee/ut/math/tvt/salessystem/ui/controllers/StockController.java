@@ -1,6 +1,5 @@
 package ee.ut.math.tvt.salessystem.ui.controllers;
 
-import com.sun.javafx.collections.ObservableListWrapper;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 import javafx.collections.FXCollections;
@@ -14,7 +13,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.net.URL;
-import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class StockController implements Initializable {
@@ -59,7 +57,7 @@ public class StockController implements Initializable {
                 int quantity = Integer.parseInt(productQuantity.getText());
                 if (quantity < 1) throw new NumberFormatException();
                 stockItem.setQuantity(stockItem.getQuantity() + quantity);
-                dao.saveStockItem(stockItem);
+                dao.saveExistingStockItem(stockItem);
                 log.debug("New quantity for item ID " + stockItem.getId() + ": " + stockItem.getQuantity());
             }
             else {
@@ -70,7 +68,7 @@ public class StockController implements Initializable {
 
                 stockItem = new StockItem(name, "description", price, quantity);
                 log.debug("Added new item" + stockItem);
-                dao.saveStockItem(stockItem);
+                dao.saveExistingStockItem(stockItem);
             }
             clearInputFields();
         } catch (NumberFormatException e) {

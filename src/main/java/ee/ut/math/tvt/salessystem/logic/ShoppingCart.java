@@ -5,7 +5,6 @@ import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,21 +28,17 @@ public class ShoppingCart {
         this.dao = dao;
     }
 
-    /**
-     * Add new SoldItem to table.
-     */
-
-    public void addItem(SoldItem item) {
+    public void addItemToShoppingCart(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
         log.info("Olen siin");
         if (item.getQuantity()<=stockItem.getQuantity()) {
-            if (item.getQuantity() < 0) { //Checks if item quantity is not negative
+            if (item.getQuantity() < 0) {
                 throw new SalesSystemException("Quantity cannot be negative!");
             }
 
             for (SoldItem item1 : items) {
 
-                if (item1.getStockItem().getId().equals(item.getStockItem().getId())) { //Checks if quantity in cart is lower than in stock
+                if (item1.getStockItem().getId().equals(item.getStockItem().getId())) {
                     if (item.getQuantity() + item1.getQuantity() > stockItem.getQuantity()) {
                         throw new SalesSystemException("Quantity cannot be greater than stock item quantity!");
                     }else {
@@ -56,13 +51,12 @@ public class ShoppingCart {
             items.add(item);
         }
         else {
-            //log.error("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
             throw new SalesSystemException("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
         }
         log.debug("Added " + item.getName() + " quantity of " + item.getQuantity());
     }
 
-    public List<SoldItem> getAll() {
+    public List<SoldItem> getAllItemsInCart() {
         return items;
     }
 
@@ -75,23 +69,17 @@ public class ShoppingCart {
         Transaction transaction = new Transaction(new ArrayList<>(items));
         try {
             for (SoldItem item : items) {
-                // Find the corresponding stock item
                 StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
                 if (stockItem != null) {
-                    // Reduce the stock quantity
+
                     int newQuantity = stockItem.getQuantity() - item.getQuantity();
                     if (newQuantity < 0) {
                         throw new SalesSystemException("Not enough stock for item: " + stockItem.getName());
                     }
                     stockItem.setQuantity(newQuantity);
-                    // Save the updated stock item
-                    dao.saveStockItem(stockItem);
-                    /*if (newQuantity == 0) {
-                        log.debug("Item " + stockItem.getName() + " is out of stock");
-                        //dao.removeStockItem(stockItem); // Implement this method in your DAO
-                    }*/
+
+                    dao.saveExistingStockItem(stockItem);
                 }
-                // Save the sold item
                 item.setTransaction(transaction);
 
             }
