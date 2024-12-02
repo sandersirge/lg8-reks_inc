@@ -27,7 +27,7 @@
                      <children>
                         <Button fx:id="showBetweenDates" onAction="#showBetweenDatesButtonClicked" text="Show between dates" GridPane.columnIndex="1" />
                         <Button fx:id="showLast10" onAction="#showLast10ButtonClicked" text="Show last 10" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Button fx:id="showAll" onAction="#AllButtonClicked" text="Show all" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Button fx:id="showAll" onAction="#showAllButtonClicked" text="Show all" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                         <Label text="Start date" textAlignment="CENTER" GridPane.columnIndex="2" />
                         <Label prefHeight="17.0" text="End date" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                         <DatePicker fx:id="startDate" GridPane.columnIndex="3" />

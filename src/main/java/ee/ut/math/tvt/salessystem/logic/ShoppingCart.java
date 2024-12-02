@@ -19,8 +19,6 @@ public class ShoppingCart {
     private final SalesSystemDAO dao;
     @Getter
     private final List<SoldItem> items = new ArrayList<>();
-    @Getter
-    private final List<Transaction> transactions = new ArrayList<>();
 
     private static final Logger log = LogManager.getLogger(ShoppingCart.class);
 
@@ -83,7 +81,6 @@ public class ShoppingCart {
 
             }
             if(!items.isEmpty()) {
-                transactions.add(transaction);
                 dao.saveEntity(transaction);
                 dao.commitTransaction();
             } else{
