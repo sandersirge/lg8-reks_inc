@@ -1,6 +1,5 @@
 package ee.ut.math.tvt.salessystem.dao;
 
-import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
 import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
 
@@ -34,9 +33,9 @@ public interface SalesSystemDAO {
 
     StockItem findStockItem(long id);
 
-    void saveStockItem(StockItem stockItem);
+    void saveExistingStockItem(StockItem stockItem);
 
-    void saveNewItem(StockItem newItem);
+    void saveNewStockItem(StockItem newItem);
     void removeStockItem(StockItem stockItem);
 
     <T> void saveEntity(T entity);
@@ -47,10 +46,9 @@ public interface SalesSystemDAO {
 
     void commitTransaction();
 
-    List<Transaction>  getTransactions();
+    List<Transaction> getAllTransactions();
 
     List<Transaction> get10LastTransactions();
     List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate);
-
 
 }

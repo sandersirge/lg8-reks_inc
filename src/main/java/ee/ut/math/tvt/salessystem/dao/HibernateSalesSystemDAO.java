@@ -22,7 +22,7 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
         em = emf.createEntityManager ();
 
     }
-    // TODO implement missing methods
+
     public void close () {
         em.close ();
         emf.close ();
@@ -42,7 +42,7 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
     }
 
     @Override
-    public void saveStockItem(StockItem stockItem) {
+    public void saveExistingStockItem(StockItem stockItem) {
         try {
             beginTransaction();
             em.merge(stockItem);
@@ -57,7 +57,7 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
     }
 
     @Override
-    public void saveNewItem(StockItem newItem) {
+    public void saveNewStockItem(StockItem newItem) {
         try {
             beginTransaction();
             em.persist(newItem);
@@ -127,7 +127,7 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
         em.getTransaction().commit ();
     }
     @Override
-    public List<Transaction> getTransactions(){
+    public List<Transaction> getAllTransactions(){
         return em.createQuery("from Transaction", Transaction.class).getResultList();
     }
     public List<Transaction> get10LastTransactions(){
@@ -135,8 +135,8 @@ public class HibernateSalesSystemDAO implements SalesSystemDAO{
 
     }
     @Override
-    public List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate){
-        if(startDate == null && endDate == null) return getTransactions();
+    public List<Transaction> getBetweenDates(LocalDate startDate , LocalDate endDate){
+        if(startDate == null && endDate == null) return getAllTransactions();
         else if(startDate == null) {
             return em.createQuery("from Transaction t where  t.date <= :endDate",Transaction.class)
                     .setParameter("endDate", endDate).getResultList();
