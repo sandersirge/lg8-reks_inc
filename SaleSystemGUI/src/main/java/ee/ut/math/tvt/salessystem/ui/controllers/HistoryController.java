@@ -35,9 +35,9 @@ public class HistoryController implements Initializable {
     @FXML
     private Button showAll;
     @FXML
-    private DatePicker startDate; // COULD BE WRONG, DOUBLE CHECK
+    private DatePicker startDate;
     @FXML
-    private DatePicker endDate; // COULD BE WRONG, DOUBLE CHECK
+    private DatePicker endDate;
     @FXML
     private TableView<Transaction> purchaseHistory;
     @FXML
@@ -69,9 +69,8 @@ public class HistoryController implements Initializable {
 
     public void showBetweenDatesButtonClicked(){
         log.debug("showBetweenDatesButtonClicked() is called");
-        if(purchaseHistory!=null) {
+        if(purchaseHistory!=null)
             purchaseHistory.setItems(FXCollections.observableList(dao.getBetweenDates(startDate.getValue(),endDate.getValue())));
-        }
     }
 
 
@@ -84,16 +83,14 @@ public class HistoryController implements Initializable {
 
     public void showLast10ButtonClicked(){
         log.debug("showLast10ButtonClicked() is called");
-        if(purchaseHistory != null){
-        purchaseHistory.setItems(FXCollections.observableList(dao.get10LastTransactions()));
-            //System.out.println(shoppingCart.get10LastSoldItems());
-    }
+        if(purchaseHistory != null)
+            purchaseHistory.setItems(FXCollections.observableList(dao.get10LastTransactions()));
     }
 
     public void showAllButtonClicked(){
         log.debug("showAllButtonClicked() is called");
-        if(purchaseHistory != null){
-        purchaseHistory.setItems(FXCollections.observableList(dao.getAllTransactions()));
-    }
+        if(purchaseHistory != null)
+            purchaseHistory.setItems(FXCollections.observableList(dao.getAllTransactions()));
+
     }
 }

@@ -48,9 +48,9 @@ public class StockController implements Initializable {
         log.debug("add Item button is clicked in Stock Controller");
         try {
             Long id = null;
-            if (!productCode.getText().trim().isEmpty()) { // Checks if the id field is empty or not
-                id = Long.parseLong(productCode.getText()); // Parse the text to a long object
-            }
+            if (!productCode.getText().trim().isEmpty())
+                id = Long.parseLong(productCode.getText());
+
 
             StockItem stockItem = id == null ? null : dao.findStockItem(id);
             if (stockItem != null) {
@@ -74,7 +74,6 @@ public class StockController implements Initializable {
         } catch (NumberFormatException e) {
             error("Wrong quantity or price", "Invalid input for price or quantity. Please enter valid numbers.");
             log.debug("Invalid input for price or quantity. Please enter valid numbers.");
-            //System.out.println("Invalid input for price or quantity. Please enter valid numbers.");
         }
     }
     private void clearInputFields() {
