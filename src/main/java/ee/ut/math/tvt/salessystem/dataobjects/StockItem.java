@@ -1,6 +1,10 @@
 package ee.ut.math.tvt.salessystem.dataobjects;
 
 import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.CascadeType;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,17 +20,11 @@ public class StockItem {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID", updatable = false, nullable = false)
     private Long id;
-    @Column(name = "NAME")
     private String name;
-    @Column(name="PRICE")
     private double price;
-    @Column(name = "DESCRIPTION")
     private String description;
-    @Column(name="QUANTITY")
     private int quantity;
 
-    @Version @Column(name= "VERSION")
-    private Integer version;
 
     public StockItem() {
     }

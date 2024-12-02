@@ -1,5 +1,8 @@
 package ee.ut.math.tvt.salessystem.ui.services;
 
+import ee.ut.math.tvt.salessystem.dao.HibernateSalesSystemDAO;
+import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
+import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
 import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
 
@@ -12,14 +15,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class HistoryService {
+    private final SalesSystemDAO dao;
     private final ShoppingCart cart;
 
-    public HistoryService(ShoppingCart cart) {
+    public HistoryService(ShoppingCart cart, SalesSystemDAO dao) {
         this.cart = cart;
+        this.dao = dao;
     }
     public void showHistory(){
         System.out.println("=== Transaction History ===");
-        List<Transaction> history = cart.getTransactions();
+        List<Transaction> history = dao.getTransactions();
         if (history.isEmpty()) {
             System.out.println("No transactions found.");
         } else {
@@ -32,7 +37,7 @@ public class HistoryService {
     }
     public void showHistoryLast10(){
 
-        List<Transaction> history = cart.get10LastTransactions();
+        List<Transaction> history = dao.get10LastTransactions();
         if(history.isEmpty()) System.out.println("No transactions found.");
         else{
             for(Transaction trans : history){
@@ -43,7 +48,7 @@ public class HistoryService {
         }
     }
     public void showHistoryDates(){
-        List<Transaction> history = cart.getTransactions();
+        List<Transaction> history = dao.getTransactions();
 
         if (history.isEmpty()) {
             System.out.println("=== Transaction History ===");
@@ -60,12 +65,27 @@ public class HistoryService {
             LocalDate end = paraseDate(reader.readLine());
             boolean found = false;
             System.out.println("=== Transaction History ===");
+            boolean IsInMemory = dao.getClass() == InMemorySalesSystemDAO.class;
+            if(!IsInMemory){
+                history = dao.getBetweenDates(start,end);
+                for (Transaction transaction : history){
+                    if (history.isEmpty()){
+                        System.out.println("No transactions in this period");
+                    }else {
+                        transaction.showTransaction();
+                        System.out.print(" ");
+                        transaction.showTransactionInfo();
+                    }
+                    System.out.println("===========================");
+                }
+                return;
+            }
             if (start == null && end == null){
                 System.out.println("No dates selected");
                 return;
             } else if (start == null) {
                 for (Transaction transaction : history){
-                    LocalDate transDate = paraseDate(transaction.getDate());
+                    LocalDate transDate = transaction.getDate();
                     if (transDate.isBefore(end)){
                         transaction.showTransaction();
                         transaction.showTransactionInfo();
@@ -78,7 +98,7 @@ public class HistoryService {
                 }
             } else if (end == null) {
                 for (Transaction transaction : history){
-                    LocalDate transDate = paraseDate(transaction.getDate());
+                    LocalDate transDate = transaction.getDate();
                     if (transDate.isAfter(start)){
                         transaction.showTransaction();
                         transaction.showTransactionInfo();
@@ -91,7 +111,7 @@ public class HistoryService {
                 }
             } else {
                 for (Transaction transaction : history) {
-                    LocalDate transDate = paraseDate(transaction.getDate());
+                    LocalDate transDate = transaction.getDate();
                     if (transDate.isAfter(start) && transDate.isBefore(end)) {
                         transaction.showTransaction();
                         transaction.showTransactionInfo();

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-11-18T20:31:38" hostname="DESKTOP-RH6IF90" time="2.045">
+<testsuite name="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-12-02T19:10:51" hostname="DESKTOP-RH6IF90" time="0.4">
   <properties/>
-  <testcase name="testAddingItemBeginsAndCommitsTransaction()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="2.045"/>
-  <system-out><![CDATA[]]></system-out>
+  <testcase name="testAddingItemWithQuantitySumTooLarge()" classname="ee.ut.math.tvt.salessystem.logic.ShoppingCartTest" time="0.4"/>
+  <system-out><![CDATA[21:10:51.921 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+21:10:51.927 [Test worker] INFO  ee.ut.math.tvt.salessystem.logic.ShoppingCart - Olen siin
+]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

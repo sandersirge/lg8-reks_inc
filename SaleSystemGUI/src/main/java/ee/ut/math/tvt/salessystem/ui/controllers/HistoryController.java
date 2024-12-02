@@ -1,5 +1,6 @@
 package ee.ut.math.tvt.salessystem.ui.controllers;
 
+import ee.ut.math.tvt.salessystem.dao.InMemorySalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dao.SalesSystemDAO;
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.logic.ShoppingCart;
@@ -29,7 +30,6 @@ public class HistoryController implements Initializable {
 
     private static final Logger log = LogManager.getLogger(HistoryController.class);
 
-    private final ShoppingCart shoppingCart;
     @FXML
     private Button showBetweenDates;
     @FXML
@@ -45,9 +45,8 @@ public class HistoryController implements Initializable {
     @FXML
     private TableView<SoldItem> itemHistory;
 
-    public HistoryController(SalesSystemDAO dao, ShoppingCart shoppingCart) {
+    public HistoryController(SalesSystemDAO dao) {
         this.dao = dao;
-        this.shoppingCart = shoppingCart;
     }
 
     @Override
@@ -73,7 +72,7 @@ public class HistoryController implements Initializable {
     public void showBetweenDatesButtonClicked(){
         log.debug("showBetweenDatesButtonClicked() is called");
         if(purchaseHistory!=null) {
-            purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getBetweenDates(startDate.getValue(),endDate.getValue())));
+            purchaseHistory.setItems(FXCollections.observableList(dao.getBetweenDates(startDate.getValue(),endDate.getValue())));
         }
     }
 
@@ -88,17 +87,15 @@ public class HistoryController implements Initializable {
     public void showLast10ButtonClicked(){
         log.debug("showLast10ButtonClicked() is called");
         if(purchaseHistory != null){
-        purchaseHistory.setItems(FXCollections.observableList(shoppingCart.get10LastTransactions()));
-            System.out.println(shoppingCart.get10LastSoldItems());
-
+        purchaseHistory.setItems(FXCollections.observableList(dao.get10LastTransactions()));
+            //System.out.println(shoppingCart.get10LastSoldItems());
     }
     }
 
     public void AllButtonClicked(){
         log.debug("AllButtonClicked() is called");
         if(purchaseHistory != null){
-        purchaseHistory.setItems(FXCollections.observableList(shoppingCart.getTransactions()));
-
+        purchaseHistory.setItems(FXCollections.observableList(dao.getTransactions()));
     }
     }
 }

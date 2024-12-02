@@ -18,6 +18,7 @@ public class ShoppingCartTest {
     private StockItem testExistingStockItem;
     private StockItem testNewStockItem;
     private SalesSystemDAO testDAO;
+
     @BeforeEach
     public void setUp() {
         testDAO = new InMemorySalesSystemDAO();
@@ -25,21 +26,21 @@ public class ShoppingCartTest {
         testExistingStockItem = new StockItem(1L, "Lays chips", "Potato chips", 11.0, 5);
         testNewStockItem = new StockItem(5L, "Estrella chips", "Potato chips", 11.0, 5);
     }
-    @Test
-    public void testAddingItemBeginsAndCommitsTransaction () {
 
-    }
+
+
     @Test
     public void testAddingNewItem () {
-        // Check that a new item is saved through the DAO
+        // TODO: Check that a new item is saved through the DAO
         int DAOamountBefore = testDAO.findStockItems().size();
         testDAO.saveNewItem(testNewStockItem);
         int DAOamountAfter = testDAO.findStockItems().size();
         assertEquals(DAOamountBefore + 1, DAOamountAfter);
     }
+
     @Test
     public void testAddingExistingItem () {
-        // Check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
+        // TODO: Check that adding a new item increases the quantity and the saveStockItem method of the DAO is not called
         testDAO.saveNewItem(testNewStockItem);
         int amountBeforeDAO = testDAO.findStockItem(5L).getQuantity();
         testSoldItem = new SoldItem(testNewStockItem, 1);
@@ -50,6 +51,7 @@ public class ShoppingCartTest {
         int amountAfterCart = testCart.getAll().size();
         assertEquals(amountBeforeDAO - amountBeforeCart, amountAfterDAO - amountAfterCart);
     }
+
     @Test
     public void testAddingItemWithNegativeQuantity () {
         // Check that adding an item with a negative quantity results in an exception
@@ -58,11 +60,29 @@ public class ShoppingCartTest {
             testCart.addItem(testSoldItem);
         });
     }
+
+    @Test
+    public void testAddingItemWithQuantityTooLarge() {
+        // TODO: check that an exception is thrown if the quantity of the added item is larger than the quantity in the warehouse
+        testSoldItem = new SoldItem(testExistingStockItem, 6);
+        assertThrows(SalesSystemException.class, () -> {
+            testCart.addItem(testSoldItem);
+        });
+    }
+
     @Test
     public void testAddingItemWithQuantitySumTooLarge() {
         // TODO: check that an exception is thrown if the sum of the quantity of the added item and the quantity already in the shopping cart is larger than the quantity in the warehouse
-
+        testSoldItem = new SoldItem(testExistingStockItem, 1);
+        testCart.addItem(testSoldItem);
+        testSoldItem = new SoldItem(testExistingStockItem, 5);
+        assertThrows(SalesSystemException.class, () -> {
+            testCart.addItem(testSoldItem);
+        });
     }
+
+
+
     @Test
     public void testSubmittingCurrentPurchaseDecreasesStockItemQuantity() {
         // TODO: check that submitting the current purchase decreases the quantity of all StockItems

@@ -2,7 +2,9 @@ package ee.ut.math.tvt.salessystem.dao;
 
 import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import ee.ut.math.tvt.salessystem.dataobjects.StockItem;
+import ee.ut.math.tvt.salessystem.dataobjects.Transaction;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -37,12 +39,18 @@ public interface SalesSystemDAO {
     void saveNewItem(StockItem newItem);
     void removeStockItem(StockItem stockItem);
 
-    void saveSoldItem(SoldItem item);
+    <T> void saveEntity(T entity);
 
     void beginTransaction();
 
     void rollbackTransaction();
 
     void commitTransaction();
+
+    List<Transaction>  getTransactions();
+
+    List<Transaction> get10LastTransactions();
+    List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate);
+
 
 }

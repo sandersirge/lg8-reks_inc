@@ -2,6 +2,9 @@ package ee.ut.math.tvt.salessystem.dataobjects;
 
 
 import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.CascadeType;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -21,14 +24,16 @@ public class SoldItem {
     @ManyToOne
     @JoinColumn(name = "STOCK_ITEM_ID") // foreach sold item there is one stock item, but two different sold items can have the same stock item
     private StockItem stockItem;
+    @ManyToOne
+    @JoinColumn(name = "transaction_id", nullable = false)
+    private Transaction transaction;
     @Column(name = "NAME")
     private String name;
     @Column(name = "QUANTITY")
     private Integer quantity;
     @Column(name = "PRICE")
     private double price;
-    @Version @Column(name= "VERSION")
-    private Integer version;
+
 
     public SoldItem() {
     }

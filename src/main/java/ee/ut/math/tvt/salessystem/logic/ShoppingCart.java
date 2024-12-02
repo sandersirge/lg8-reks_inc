@@ -35,6 +35,7 @@ public class ShoppingCart {
 
     public void addItem(SoldItem item) {
         StockItem stockItem = dao.findStockItem(item.getStockItem().getId());
+        log.info("Olen siin");
         if (item.getQuantity()<=stockItem.getQuantity()) {
             if (item.getQuantity() < 0) { //Checks if item quantity is not negative
                 throw new SalesSystemException("Quantity cannot be negative!");
@@ -45,17 +46,18 @@ public class ShoppingCart {
                 if (item1.getStockItem().getId().equals(item.getStockItem().getId())) { //Checks if quantity in cart is lower than in stock
                     if (item.getQuantity() + item1.getQuantity() > stockItem.getQuantity()) {
                         throw new SalesSystemException("Quantity cannot be greater than stock item quantity!");
+                    }else {
+                        // Increase the quantity of the existing item in the cart
+                        item1.setQuantity(item1.getQuantity() + item.getQuantity());
                     }
-                    // Increase the quantity of the existing item in the cart
-                    item1.setQuantity(item1.getQuantity() + item.getQuantity());
                     return;
                 }
             }
-
             items.add(item);
         }
         else {
-            log.error("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+            //log.error("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
+            throw new SalesSystemException("You want to buy too much! WE ARE SMALL SHOP, NOT PRISMA");
         }
         log.debug("Added " + item.getName() + " quantity of " + item.getQuantity());
     }
@@ -70,6 +72,7 @@ public class ShoppingCart {
 
     public void submitCurrentPurchase() {
         dao.beginTransaction();
+        Transaction transaction = new Transaction(new ArrayList<>(items));
         try {
             for (SoldItem item : items) {
                 // Find the corresponding stock item
@@ -83,41 +86,27 @@ public class ShoppingCart {
                     stockItem.setQuantity(newQuantity);
                     // Save the updated stock item
                     dao.saveStockItem(stockItem);
-                    if (newQuantity == 0) {
-                        log.debug("Item " + stockItem.getName() + " is out of stock and will be removed from warehouse.");
-                        dao.removeStockItem(stockItem); // Implement this method in your DAO
-                    }
+                    /*if (newQuantity == 0) {
+                        log.debug("Item " + stockItem.getName() + " is out of stock");
+                        //dao.removeStockItem(stockItem); // Implement this method in your DAO
+                    }*/
                 }
                 // Save the sold item
-                dao.saveSoldItem(item);
+                item.setTransaction(transaction);
 
             }
-
-            Transaction transaction = new Transaction(new ArrayList<>(items));
-            transactions.add(transaction);
-
-            dao.commitTransaction();
+            if(!items.isEmpty()) {
+                transactions.add(transaction);
+                dao.saveEntity(transaction);
+                dao.commitTransaction();
+            } else{
+                throw new SalesSystemException("Shopping cart was empty, cancelling the purchase");
+            }
             items.clear();
         } catch (Exception e) {
             dao.rollbackTransaction();
             throw e;
         }
-    }
-
-    public List<Transaction> get10LastTransactions(){
-        return transactions.subList(Math.max(transactions.size()-10,0),transactions.size());
-    }
-    public List<Transaction> getBetweenDates(LocalDate startDate, LocalDate endDate){
-        List<Transaction> betweenDates = new ArrayList<>();
-        for (Transaction transaction : transactions) {
-            if(!LocalDate.parse(transaction.getDate()).isBefore(startDate) && LocalDate.parse(transaction.getDate()).isBefore(endDate.plusDays(1))){
-                betweenDates.add(transaction);
-            }
-        }
-        return betweenDates;
-    }
-    public List<SoldItem> get10LastSoldItems(){
-        return items.subList(Math.max(items.size()-10,0),items.size());
     }
 
 

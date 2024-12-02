@@ -1,9 +1,13 @@
 package ee.ut.math.tvt.salessystem.dataobjects;
 
-import ee.ut.math.tvt.salessystem.dataobjects.SoldItem;
 import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.CascadeType;
+
 import lombok.Getter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -13,22 +17,16 @@ import java.util.List;
 public class Transaction {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    @ManyToMany
-    @JoinTable(
-            name = "TRANSACTIONS_TO_SOLDITEMS",
-            joinColumns = @JoinColumn(name = "TRANSACTION_ID", referencedColumnName = "ID"),
-            inverseJoinColumns = @JoinColumn(name = "SOLDITEM_ID", referencedColumnName = "ID")
-    )
+
+    @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SoldItem> items;
     @Column(name = "DATE")
-    private String date;
+    private LocalDate date;
 
     @Column(name = "TIME")
     private String time;
     @Column(name = "TOTAL_COST")
     private double totalCost;
-    @Version @Column(name = "Version")
-    private Integer version;
 
 
     public Transaction(List<SoldItem> items) {
@@ -36,7 +34,7 @@ public class Transaction {
         String str = String.valueOf(now);
         String[] ts = str.split("T");
         this.items = items;
-        this.date = ts[0];
+        this.date = LocalDate.now();
         this.time = ts[1];
         this.totalCost = getTotal();
     }
@@ -66,9 +64,4 @@ public class Transaction {
         System.out.println("Total price: " + sum + "€");
         System.out.println("-------------------------");
     }
-    public String getTime(){
-        return time.substring(0,8);
-    }
-
-
 }
