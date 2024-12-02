@@ -38,7 +38,7 @@ public class ShoppingCartTest {
 
     @Test
     public void testAddingNewItem () {
-        // TODO: check that the new item is added to the shopping cart
+        // check that the new item is added to the shopping cart
         int CartAmountBefore = testCart.getAllItemsInCart().size();
         testCart.addItemToShoppingCart(testSoldItem);
         int CartAmountAfter = testCart.getAllItemsInCart().size();
@@ -48,13 +48,16 @@ public class ShoppingCartTest {
 
     @Test
     public void testAddingExistingItem () {
-        // TODO: check that adding an existing item increases the quantity
+        // check that adding an existing item increases the quantity
         testCart.addItemToShoppingCart(testSoldItem);
         int CartAmountBefore = testCart.getAllItemsInCart().size();
+        int ItemAmountBefore = testCart.getAllItemsInCart().get(0).getQuantity();
         testCart.addItemToShoppingCart(testSoldItem);
         int CartAmountAfter = testCart.getAllItemsInCart().size();
+        int ItemAmountAfter = testCart.getAllItemsInCart().get(0).getQuantity();
 
         assertEquals(CartAmountBefore, CartAmountAfter);
+        assertEquals(ItemAmountBefore + 1, ItemAmountAfter);
     }
 
     @Test
@@ -69,7 +72,7 @@ public class ShoppingCartTest {
 
     @Test
     public void testAddingItemWithQuantityTooLarge() {
-        // TODO: check that an exception is thrown if the quantity of the added item is larger than the quantity in the warehouse
+        // check that an exception is thrown if the quantity of the added item is larger than the quantity in the warehouse
         testSoldItem = new SoldItem(testExistingStockItem, 6);
 
         assertThrows(SalesSystemException.class, () -> {
@@ -79,7 +82,7 @@ public class ShoppingCartTest {
 
     @Test
     public void testAddingItemWithQuantitySumTooLarge() {
-        // TODO: check that an exception is thrown if the sum of the quantity of the added item and the quantity already in the shopping cart is larger than the quantity in the warehouse
+        // check that an exception is thrown if the sum of the quantity of the added item and the quantity already in the shopping cart is larger than the quantity in the warehouse
 
         testCart.addItemToShoppingCart(testSoldItem);
         testSoldItem = new SoldItem(testExistingStockItem, 5);
@@ -93,7 +96,7 @@ public class ShoppingCartTest {
 
     @Test
     public void testSubmittingCurrentPurchaseDecreasesStockItemQuantity() {
-        // TODO: check that submitting the current purchase decreases the quantity of all StockItems
+        // check that submitting the current purchase decreases the quantity of all StockItems
 
         int testQuantity = 1;
         StockItem testExistingStockItem2 = testDAO.findStockItem(2L);
@@ -128,19 +131,19 @@ public class ShoppingCartTest {
     }
     @Test
     public void testSubmittingCurrentOrderCreatesHistoryItem() {
-        // TODO: check that a new HistoryItem is saved and that it contains the correct SoldItems
+        // check that a new HistoryItem is saved and that it contains the correct SoldItems
         int transactionsSizeBefore = testDAO.getAllTransactions().size();
-        testSoldItem = new SoldItem(testExistingStockItem, 1);
-
         testCart.addItemToShoppingCart(testSoldItem);
         testCart.submitCurrentPurchase();
         int transactionsSizeAfter = testDAO.getAllTransactions().size();
+        Transaction transaction = testDAO.getAllTransactions().get(0);
 
         assertEquals(transactionsSizeBefore + 1, transactionsSizeAfter);
+        assertEquals(testSoldItem, transaction.getItems().get(0));
     }
     @Test
     public void testSubmittingCurrentOrderSavesCorrectTime() {
-        // TODO: check that the timestamp on the created HistoryItem is set correctly (for example has only a small difference to the current time.
+        // check that the timestamp on the created HistoryItem is set correctly (for example has only a small difference to the current time.
         testCart.addItemToShoppingCart(testSoldItem);
         LocalDate beforeSubmitDate = LocalDate.now();
         LocalTime beforeSubmitTime = LocalTime.now();
@@ -160,7 +163,7 @@ public class ShoppingCartTest {
     }
     @Test
     public void testCancellingOrder() {
-        // TODO: check that canceling an order (with some items) and then submitting a new order (with some different items) only saves the items from the new order (with canceled items are discarded)
+        // check that canceling an order (with some items) and then submitting a new order (with some different items) only saves the items from the new order (with canceled items are discarded)
         StockItem testExistingStockItem2 = testDAO.findStockItem(2L);
         SoldItem testSoldItem2 = new SoldItem(testExistingStockItem2, 1);
         testCart.addItemToShoppingCart(testSoldItem);
@@ -178,7 +181,7 @@ public class ShoppingCartTest {
     }
     @Test
     public void testCancellingOrderQuanititesUnchanged() {
-        // TODO: check that after canceling an order the quantities of the related StockItems are not changed
+        // check that after canceling an order the quantities of the related StockItems are not changed
         int amountTestExistingStockItemBefore = testDAO.findStockItem(1L).getQuantity();
 
         testCart.addItemToShoppingCart(testSoldItem);
