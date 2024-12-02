@@ -30,6 +30,7 @@ https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/Homework-5
 
 ## Homework 6:
 Test plan and cases: [Test plan with cases](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/17235969/Test+Plan)
+https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/Homework-6 
 
 ## Homework 7:
 <Links to the solution>
