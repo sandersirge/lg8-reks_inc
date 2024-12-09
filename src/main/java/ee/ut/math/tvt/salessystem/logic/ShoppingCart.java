@@ -61,6 +61,14 @@ public class ShoppingCart {
         items.clear();
     }
 
+    public double getAllItemsInCartSum(){
+        double sum = 0;
+        for (SoldItem item : items) {
+            sum += item.getQuantity();
+        }
+        return sum;
+    }
+
     public void submitCurrentPurchase() {
         dao.beginTransaction();
         Transaction transaction = new Transaction(new ArrayList<>(items));

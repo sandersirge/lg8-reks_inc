@@ -114,16 +114,14 @@ public class ConsoleUI {
     }
 
     private void showShoppingCart() {
-        double sum = 0;
         System.out.println("-------------------------");
         for (SoldItem si : cart.getAllItemsInCart()) {
-            sum += si.getSum();
             System.out.println(si.getName() + " " + si.getPrice() + "Euro (" + si.getQuantity() + " items) Sum: " + si.getSum() + "Euro");
         }
         if (cart.getAllItemsInCart().isEmpty()) {
             System.out.println("\tNothing");
         }
-        System.out.println("Total price: " + sum + "€");
+        System.out.println("Total price: " + cart.getAllItemsInCartSum() + "€");
         System.out.println("-------------------------");
     }
 
