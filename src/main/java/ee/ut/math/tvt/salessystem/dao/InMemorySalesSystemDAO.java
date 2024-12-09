@@ -35,7 +35,14 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     @Override
     public List<StockItem> findStockItems() {
-        return stockItemList;
+        List<StockItem> MoreThanZeroStockItems = new ArrayList<>();
+        for (StockItem stockItem : stockItemList) {
+            if(stockItem.getQuantity() > 0){
+                MoreThanZeroStockItems.add(stockItem);
+            }
+        }
+            return MoreThanZeroStockItems;
+
     }
 
     @Override
@@ -54,7 +61,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     @Override
     public <T> void saveEntity(T entity) {
-        if(entity.getClass() == Transaction.class) transactions.add((Transaction) entity);
+        transactions.add((Transaction) entity);
     }
 
     public void saveSoldItem(SoldItem item) {
@@ -88,6 +95,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
 
     @Override
     public void beginTransaction() {
+        commitCalled = false;
         if (beginCalled) throw new SalesSystemException("Transaction has already begun!");
         beginCalled = true;
     }
@@ -101,6 +109,7 @@ public class InMemorySalesSystemDAO implements SalesSystemDAO {
     public void commitTransaction() {
         if (!beginCalled) throw new SalesSystemException("Transaction has not begun! Cannot commit anything!");
         if (commitCalled) throw new SalesSystemException("Transaction has already been commited!");
+        beginCalled = false;
         commitCalled = true;
     }
 
