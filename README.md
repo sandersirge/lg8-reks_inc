@@ -36,6 +36,7 @@ https://bitbucket.org/valdisoo/lg8-reks_inc/commits/tag/Homework-6
 ## Homework 7:
 Usability requirements: 
 UR 1: [UR#1](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/21987329/Offline+usage+UR-1)
-UR 2: [UR#2](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/22085652/Exceeding+max+quantity+UR-2)
+UR 2: [UR#2](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/22085652/Exceeding+max+quantity+UR-2)    
+Test case reports: [Test_reports](https://reks-inc.atlassian.net/wiki/spaces/RE/pages/22773763/Test+reports)
 
 We encourage you to use [markdown syntax](https://confluence.atlassian.com/bitbucketserver/markdown-syntax-guide-776639995.html)
